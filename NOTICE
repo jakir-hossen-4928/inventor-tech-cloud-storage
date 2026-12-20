@@ -1,0 +1,30 @@
+Inventor Tech Cloud Drive
+Copyright 2026 Inventor Tech (Jakir Hossen)
+
+Licensing Overview
+==================
+
+This repository distributes software under the following licenses:
+
+1. Apache License, Version 2.0 (see LICENSE)
+   - Applies to the base codebase and upstream components:
+     Copyright 2026 Mahmudul Hasan Khan
+   - Modifications and rebranding by Inventor Tech remain compliant with the
+     Apache License, Version 2.0.
+
+2. MIT License (see LICENSE-MIT)
+   - Applies to original contributions, desktop dashboard redesign, branding
+     assets, and documentation authored by Inventor Tech (Jakir Hossen),
+     where separable from Apache-2.0-licensed files.
+
+Note: Where a modified file contains both upstream Apache-2.0 code and
+Inventor Tech additions, the combined work is distributed under the terms of
+the Apache License, Version 2.0.
+
+Third-Party Components
+======================
+
+- TDLib: Boost Software License 1.0 (BSL-1.0)
+- tdlibx/td (prebuilt Android wrapper): Apache License 2.0
+- tdlight-java (desktop TDLib wrapper): Apache License 2.0
+- Kotlin, Compose Multiplatform, Material 3, Koin, Room, Coil, Media3: Apache License 2.0

@@ -1,319 +1,225 @@
-<p align="right">English · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.pl.md">Polski</a> · <a href="docs/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/README.vi.md">Tiếng Việt</a> · <a href="docs/README.tr.md">Türkçe</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.uk.md">Українська</a> · <a href="docs/README.ar.md">العربية</a> · <a href="docs/README.fa.md">فارسی</a> · <a href="docs/README.hi.md">हिन्दी</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ko.md">한국어</a></p>
-
 <div align="center">
 
-<img src="android/src/main/res/mipmap-xxxhdpi/ic_launcher.webp" width="120" alt="Inventor Tech Cloud Drive icon">
+<img src="desktop/src/main/composeResources/drawable/app_icon.png" width="108" alt="Inventor Tech Cloud Drive logo">
 
 # Inventor Tech Cloud Drive
 
-Back up and browse your files using a private Telegram channel as storage. By **Inventor Tech**.
+**Private, zero-server cloud storage built on your own Telegram account — for Windows, Linux, macOS, and Android.**
 
-[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#requirements)
+Owned and maintained by **Inventor Tech**.
+
+[![Version](https://img.shields.io/badge/version-1.8.1-3E63DD?style=for-the-badge)](https://github.com/jakir-hossen-4928/inventor-tech-cloud-storage)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-12A150?style=for-the-badge&logo=android&logoColor=white)](#requirements)
 [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#requirements)
 [![Linux](https://img.shields.io/badge/Linux-x86__64-FCC624?style=for-the-badge&logo=linux&logoColor=black)](#requirements)
-[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-111111?style=for-the-badge&logo=apple&logoColor=white)](#requirements)
+[![macOS](https://img.shields.io/badge/macOS-Apple%20Silicon-17171A?style=for-the-badge&logo=apple&logoColor=white)](#requirements)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
-[![License](https://img.shields.io/badge/license-Apache%202.0-6750A4?style=for-the-badge&logo=apache&logoColor=white)](LICENSE)
+[![Compose](https://img.shields.io/badge/Compose%20Multiplatform-Material%203-3E63DD?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://www.jetbrains.com/compose-multiplatform/)
+[![License](https://img.shields.io/badge/License-Apache%202.0%20%7C%20MIT-0F7F57?style=for-the-badge)](NOTICE)
+
+<br>
+
+[Overview](#overview) · [Screenshots](#screenshots) · [Features](#features) · [Quick Start](#quick-start) · [Packaging](#packaging) · [Architecture](#architecture) · [Security](#security-model) · [Testing](#testing) · [License](#license)
+
 </div>
 
 ---
 
-## Contents
+## Overview
 
-- [About](#about) · [Features](#features) · [Screenshots](#screenshots)
-- **Install**: [Windows](#windows) · [Linux (x86_64)](#linux-x86_64) · [macOS (Apple Silicon)](#macos-apple-silicon) · [Android](#android)
-- [Requirements](#requirements) · [Getting started](#getting-started) · [Packaging the desktop app](#packaging-the-desktop-app)
-- [Bringing existing files in](#bringing-existing-files-in) · [Good to know](#good-to-know)
-- [Architecture](#architecture) · [Security model](#security-model) · [Testing](#testing)
-- [Contributing](#contributing) · [License](#license)
+**Inventor Tech Cloud Drive** turns a private Telegram channel on your own account into a fast, organized, cross-platform cloud drive.
+
+- **No third-party backend:** Files go straight between your device and Telegram via TDLib.
+- **No account lock-in:** Bring your own Telegram API credentials (`api_id` and `api_hash`).
+- **Offline-ready index:** A local Room database keeps browsing, search, and folder navigation instant.
+- **One codebase, four platforms:** Built with Kotlin Multiplatform and Compose Multiplatform for Windows, Linux, macOS, and Android.
+
+<p align="right"><sub>Additional translations: <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.pt-BR.md">Português (BR)</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.ar.md">العربية</a> · <a href="docs/README.hi.md">हिन्दी</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ko.md">한국어</a></sub></p>
 
 ---
-
-## About
-
-Inventor Tech Cloud Drive stores your files in a private Telegram channel on your own account.
-There is no Inventor Tech Cloud Drive server and no account to create with us. The app keeps a
-local index so browsing and search stay fast and work offline.
-
-One Compose Multiplatform codebase ships the Android app and the Windows, Linux
-x86_64 and macOS desktop apps. They share the storage engine, encryption,
-transfers and the entire UI layer, and all of them browse the same drive.
-
-## Features
-
-- **Automatic backup**: chosen folders upload on their own, with schedules and exclusion patterns, plus Wi-Fi and charging rules on Android, and each folder can keep every version of a changed file or replace it
-- **No file size limit**: a 20 GB video is one file in the app, whatever Telegram caps a message at
-- **Encryption**: optional AES-256-GCM for file bodies, names, captions and the folder tree, switched on per drive, new drives with their own key and passphrase
-- **File management**: folders, favorites, hidden and archived items, trash and bulk actions
-- **Streaming**: video and audio play straight from Telegram with seeking, encrypted files included
-- **Previews**: images, text and ZIP contents open inline, and PDFs too on Android
-- **Multiple drives**: separate channels for personal, work or photos on one account, each backing up its own folders
-- **Sharing**: files arrive from the Android share sheet, and identical bytes are never uploaded twice
-- **Transfers**: parallel queue with pause and resume that survives reboots
-- **Recovery**: reinstall, sign in, enter your passphrase, and the whole drive is back
-- **Device security**: biometric app lock, screenshot blocking and an encrypted local cache
 
 ## Screenshots
 
+### Desktop Dashboard
+
+| Light Theme | Dark Theme |
+| :---: | :---: |
+| <img src=".github/screenshots/desktop-light.png" alt="Inventor Tech Cloud Drive desktop dashboard in light mode" width="100%"> | <img src=".github/screenshots/desktop-dark.png" alt="Inventor Tech Cloud Drive desktop dashboard in dark mode" width="100%"> |
+
+### Mobile Experience
+
 <div align="center">
-<img src=".github/screenshots/1.png" width="24%" alt="Home"> <img src=".github/screenshots/2.png" width="24%" alt="Files"> <img src=".github/screenshots/3.png" width="24%" alt="Gallery"> <img src=".github/screenshots/4.png" width="24%" alt="Settings">
+  <img src=".github/screenshots/1.png" width="23%" alt="Home screen">
+  <img src=".github/screenshots/2.png" width="23%" alt="Files browser">
+  <img src=".github/screenshots/3.png" width="23%" alt="Gallery view">
+  <img src=".github/screenshots/4.png" width="23%" alt="Settings screen">
 </div>
 
-## Install
+---
 
-### Windows
+## Features
 
-Download `TeleDrive-<version>.msi` (or `TeleDrive-<version>.exe`) from the
-[releases page](../../releases) and run it. It installs per user with no admin
-prompt, adds Start menu and desktop shortcuts, and uninstalls from Windows
-Settings. Your session and settings live in `%APPDATA%\TeleDrive` and survive
-reinstalls.
-
-### Linux (x86_64)
-
-Download from the [releases page](../../releases). Everything is included, so
-there is nothing else to install.
-
-**AppImage** (most distros from 2022 or later)
-
-1. Download `TeleDrive-<version>-x86_64.AppImage`.
-2. Make it executable: right-click → **Properties** → **Allow executing file as
-   program**, or `chmod +x TeleDrive-<version>-x86_64.AppImage`.
-3. Double-click it.
-
-**.deb** (Ubuntu 24.04, Debian 13 or newer)
-
-```bash
-sudo apt install ./teledrive_<version>_amd64.deb
-```
-
-**.rpm** (Fedora)
-
-```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
-```
-
-Then open TeleDrive from the applications menu.
-
-Your session and settings live in `~/.local/share/TeleDrive`.
-
-### macOS (Apple Silicon)
-
-Download `TeleDrive-<version>.dmg` from the [releases page](../../releases), open
-it and drag TeleDrive to Applications. The build is Apple Silicon only, because
-the Telegram native library TeleDrive uses has no Intel Mac build.
-
-The app is not signed with an Apple Developer ID, so Gatekeeper blocks it on
-first launch. Clear the quarantine flag once and it opens normally from then on:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
-```
-
-Your session and settings live in `~/Library/Application Support/TeleDrive`.
-
-Media preview works out of the box. Like the Windows build, the app ships its
-own copy of libVLC, so there is nothing else to install. If it ever fails to
-load, a VLC in `/Applications` is used instead, and failing that the app still
-opens, browses, uploads and downloads, with preview falling back to opening the
-file in your default application.
-
-### Android
-
-Grab an APK from the [releases page](../../releases). Builds are split per CPU
-architecture, so pick the one that matches your device:
-
-| APK | Use it when |
+| Capability | Description |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Almost every phone from the last several years |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Older 32-bit devices |
-| `TeleDrive-<version>-x86_64-release.apk` | 64-bit emulators and x86 Chromebooks |
-| `TeleDrive-<version>-x86-release.apk` | 32-bit x86, rare outside older emulators |
-| `TeleDrive-<version>-universal-release.apk` | You are unsure, or sideloading somewhere unusual |
+| **Desktop Dashboard** | Calm light/dark workspace with collapsible sidebar, unified KPI strip, attention chips, quick-access folders, recent files, segmented storage breakdown, and transfer activity. |
+| **Automatic Backup** | Back up selected folders on a schedule with exclusion patterns, versioning options, and Wi-Fi / charging rules on Android. |
+| **No File Size Limit** | Large files are automatically split across multiple Telegram messages and transparently reassembled on download. |
+| **Reliable Transfer Queue** | Parallel uploads and downloads with pause, resume, priority scheduling for user downloads, retry handling, and reboot recovery. |
+| **End-to-End Encryption** | Optional per-drive AES-256-GCM encryption for file bodies, names, captions, and folder trees using a passphrase-backed recovery key. |
+| **Streaming & Previews** | Stream audio and video directly from Telegram with seeking (including encrypted media), plus inline previews for images, text, ZIP archives, and PDFs (Android). |
+| **Multiple Drives** | Maintain separate private channels for personal, team, or department workspaces under one Telegram account. |
+| **Full File Manager** | Nested folders, favorites, search, hidden/archived collections, trash, bulk actions, and share-sheet imports. |
+| **Device Security** | Biometric app lock, screenshot blocking (Android), platform-wrapped credential storage (Android Keystore, Windows DPAPI, or local file key). |
 
-The universal one carries every architecture at once, so prefer a specific build
-unless you need the fallback. Most of that size is TDLib, the official Telegram
-library the app is built on.
+---
 
 ## Requirements
 
-- Android 8.0 (API 26) or newer, 64-bit Windows 10+, Linux x86_64, or macOS on
-  Apple Silicon
-- A Telegram account
-- Your own Telegram API credentials, free from
-  [my.telegram.org](https://my.telegram.org) under *API development tools*
+- **Platforms:** Windows 10/11 (64-bit), Linux `x86_64`, macOS (Apple Silicon), or Android 8.0+ (API 26+)
+- **Telegram account:** Active account with permission to create private channels
+- **Telegram API credentials:** Free `api_id` and `api_hash` from [my.telegram.org](https://my.telegram.org) under **API development tools**
 
-To get credentials: sign in at [my.telegram.org](https://my.telegram.org), open
-*API development tools*, and fill in an app name and short name. Anything
-sensible works, and the platform and description do not matter. The page then
-shows an **api_id** and an **api_hash**, which is what TeleDrive asks for on
-first launch.
+> Credentials are entered at runtime, stored encrypted on device, never logged, and only sent to Telegram.
 
-You enter the API ID and hash at runtime and they are stored encrypted on
-device. They are never bundled into the app, written to logs, or sent anywhere
-except Telegram. Because they are yours rather than shared, your usage is never
-pooled with anyone else's, and a rate limit on someone else cannot affect you.
+---
 
-## Getting started
+## Quick Start
+
+### 1. Clone the repository
 
 ```bash
-# From the repository root directory
-./gradlew :android:installDebug  # Android
-./gradlew :desktop:run           # Windows, Linux and macOS desktop
+git clone https://github.com/jakir-hossen-4928/inventor-tech-cloud-storage.git
+cd inventor-tech-cloud-storage
 ```
 
-Then in the app:
-
-1. Enter your API ID and hash.
-2. Sign in, either by phone number and login code, or by choosing **Sign in by
-   QR code**. If Telegram is installed on the same device, the QR step offers a
-   **Confirm in Telegram** button instead, so nothing needs scanning.
-3. Choose the folders to back up.
-4. Optionally enable **Encrypt uploads** and set a recovery passphrase.
-
-TDLib native libraries come prebuilt on every platform: the
-[`tdlibx/td`](https://github.com/tdlibx/td) AAR via JitPack on Android and
-[tdlight](https://github.com/tdlight-team/tdlight-java) on desktop (Windows,
-Linux and Apple Silicon macOS), so no native toolchain is needed. The build
-picks the native matching the host, so a package never carries an unused set.
-
-### Packaging the desktop app
-
-jpackage does the packaging, and the Android Studio runtime does not ship it.
-Point the build at a full JDK with a `desktopJavaHome` property in your global
-`~/.gradle/gradle.properties`, then:
+### 2. Run from source
 
 ```bash
-./gradlew :desktop:packageMsi           # Windows installer
-./gradlew :desktop:packageExe           # Windows installer as .exe
+# Desktop (Windows, Linux, macOS)
+./gradlew :desktop:run
+
+# Android
+./gradlew :android:installDebug
+```
+
+On Windows PowerShell, use `.\gradlew.bat` instead of `./gradlew`.
+
+### 3. First-time setup inside the app
+
+1. Enter your Telegram `api_id` and `api_hash`.
+2. Sign in using your phone number + code or **QR code**.
+3. Create or select a private drive channel.
+4. Optionally enable **Encrypt uploads** and save your recovery passphrase.
+
+> **Prebuilt TDLib included:** Android uses [`tdlibx/td`](https://github.com/tdlibx/td) and desktop uses [`tdlight-java`](https://github.com/tdlight-team/tdlight-java). No manual C++ toolchain setup is required.
+
+---
+
+## Packaging
+
+Desktop installers require a full JDK 21 containing `jpackage`. Pass `-PdesktopJavaHome=/path/to/jdk-21` or set `desktopJavaHome` in `~/.gradle/gradle.properties`.
+
+```powershell
+# Windows (PowerShell)
+$jdk = 'C:\Program Files\Eclipse Adoptium\jdk-21'
+.\gradlew.bat :desktop:createDistributable :desktop:packageMsi "-PdesktopJavaHome=$jdk" --max-workers=1
+```
+
+```bash
+# Other desktop targets
+./gradlew :desktop:packageExe           # Windows .exe installer
 ./gradlew :desktop:packageDebUser       # Linux .deb with system dependencies
 ./gradlew :desktop:packageRpmUser       # Linux .rpm with system dependencies
-./gradlew :desktop:packageAppImage      # Linux AppImage for any distro
-./gradlew :desktop:packageDmg           # macOS disk image
-./gradlew :desktop:createDistributable  # portable app folder
+./gradlew :desktop:packageAppImage      # Linux AppImage (bundles libVLC)
+./gradlew :desktop:packageDmg           # macOS .dmg (Apple Silicon)
+./gradlew :desktop:createDistributable  # Portable app folder
 ```
 
-`packageDebUser` produces `desktop/build/deb/teledrive_<version>_amd64.deb`. It
-embeds a JVM runtime via jlink and declares its Debian dependencies, so end
-users only need `sudo apt install ./teledrive_<version>_amd64.deb`. libVLC is
-not bundled on Linux, it is pulled in as a package dependency instead.
+See [docs/INVENTOR-TECH-WINDOWS.md](docs/INVENTOR-TECH-WINDOWS.md) for Windows-specific installation, build, and troubleshooting notes.
 
-`packageAppImage` produces
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` from the same app
-folder and bundles the libVLC installed on the build machine along with the
-libraries its plugins need. It runs
-[`desktop/packaging/linux/build-appimage.sh`](desktop/packaging/linux/build-appimage.sh),
-which needs `patchelf`, `desktop-file-utils`, the `libvlc5`, `libvlccore9`,
-`vlc-plugin-base` and `vlc-plugin-video-output` packages,
-[linuxdeploy](https://github.com/linuxdeploy/linuxdeploy) and
-[appimagetool](https://github.com/AppImage/appimagetool). Put the last two on
-the `PATH`, or pass `-Plinuxdeploy=/path/to/linuxdeploy` and
-`-Pappimagetool=/path/to/appimagetool`. Build on the oldest distro you want to
-support, since the bundled libraries set the minimum glibc; release builds use
-Ubuntu 22.04.
-
-## Bringing existing files in
-
-Already have files sitting in a channel, a group, or Saved Messages? Forward
-them into the drive TeleDrive created and they appear in the app after the next
-sync. Forwarding happens on Telegram's servers, so nothing is downloaded or
-uploaded again, and files of any size come across in seconds.
-
-Select the messages in the Telegram app, forward them to your TeleDrive
-channel, then pull to refresh in TeleDrive.
-
-What to expect for forwarded files:
-
-- Only messages sent **as documents** are picked up. A photo or video sent the
-  normal way was compressed by Telegram into a media message, and those are
-  skipped. Forward the original file version instead.
-- **Captions are replaced.** TeleDrive stores each file's name, folder and
-  flags in the caption, so the first rename, move or trash overwrites whatever
-  text the message carried.
-- **No checksum is recorded**, since the file is never read locally. Duplicate
-  detection cannot match forwarded files, so uploading the same file later
-  creates a second copy.
-- Files land at the drive root and stay unencrypted, because they were already
-  stored that way. Move them into folders in the app afterwards.
+---
 
 ## Architecture
 
-Kotlin Multiplatform with Clean Architecture and MVVM. The dependency rule is
-`presentation -> domain <- data`, with `core` shared by both sides. No TDLib
-type leaves `core/telegram`. Almost everything lives in common code; each
-platform contributes only what the other cannot share, like workers, the
-Keystore, DPAPI or the desktop file-key store, and the app shells.
+Clean Architecture + MVVM across four Gradle modules with strict dependency boundaries (`presentation → domain ← data`, with `core` shared by both sides):
 
 ```text
-shared/               # KMP: storage engine, crypto, sync, transfers
-├── commonMain/           # core, data, domain
-├── jvmCommonMain/        # JVM pieces both apps use
-├── androidMain/          # Android logging, MIME types, delete consent, APK icons
-└── desktopMain/          # tdlight client and desktop counterparts
-ui/                   # KMP: every screen, theme and string resource
-├── commonMain/           # compose resources
-├── jvmCommonMain/        # screens, view models, components
-├── androidMain/          # Android scrollbars, glass, theme colors, insets
-└── desktopMain/          # desktop scrollbars, glass, theme colors, file drop
-android/              # Android shell: Keystore, MediaStore, workers, media3 player
-desktop/              # Desktop shell: window, tray, ciphers, schedulers, packaging
+inventor-tech-cloud-storage/
+├── shared/          # KMP core: storage engine, AES-GCM crypto, sync, transfer queue
+│   ├── commonMain/      # Domain models, repositories, Room DAOs, use cases
+│   ├── jvmCommonMain/   # Shared JVM transfer drainer, crypto, update client
+│   ├── androidMain/     # Android MIME, logging, delete consent, APK helpers
+│   └── desktopMain/     # tdlight client and desktop platform implementations
+├── ui/              # KMP UI: Compose Multiplatform screens, theme, resources
+│   ├── commonMain/      # Localized Compose strings & branding assets
+│   ├── jvmCommonMain/   # Dashboard, sidebar, command bar, files, settings, theme
+│   ├── androidMain/     # Android scrollbars, glass effects, insets, dynamic color
+│   └── desktopMain/     # Desktop scrollbars, drag-and-drop, window helpers
+├── android/         # Android shell: Keystore, MediaStore, WorkManager, Media3 player
+├── desktop/         # Desktop shell: tray, DPAPI/file ciphers, libVLC, jpackage
+└── docs/            # Windows guide, verification notes, and translated READMEs
 ```
 
-Stack: Kotlin Multiplatform, Coroutines, Compose Multiplatform, Material 3
-Expressive, Koin, Room KMP, DataStore, WorkManager, Paging 3, Media3, Coil,
-TDLib and tdlight.
+**Core Stack:** Kotlin 2.4 · Coroutines · Compose Multiplatform · Material 3 · Koin · Room KMP · DataStore · WorkManager · Paging 3 · Media3 · Coil · TDLib / tdlight
 
-## Security model
+---
 
-| Layer | What is protected |
+## Security Model
+
+| Layer | Protection |
 | --- | --- |
-| On device | TDLib database, Telegram credentials and saved proxy credentials sealed with a random, platform-wrapped key (Android Keystore, Windows DPAPI, or a local file key on Linux and macOS). Thumbnails AES-GCM encrypted by default. The Room index (file names, folder structure, local paths and hashes) is plaintext SQLite, protected by the Android app sandbox or your desktop account permissions, so someone who copies the app data can read that metadata. |
-| In Telegram | With encryption on, the channel holds only sealed bytes, random file names, encrypted captions and an encrypted folder tree. |
-| Key custody | Content keys are random, wrapped by the platform master key, and never leave the device unwrapped. |
-| Recovery | The content key is backed up to your channel, sealed with your passphrase (PBKDF2, 600k iterations). Restoring it on a new device unlocks everything. |
+| **On device** | TDLib database, Telegram API credentials, and proxy credentials are encrypted using platform-wrapped keys (Android Keystore, Windows DPAPI, or local file key on Linux/macOS). Thumbnails are AES-GCM encrypted by default. |
+| **In Telegram** | With **Encrypt uploads** enabled, Telegram only stores ciphertext bytes, random filenames, encrypted captions, and an encrypted folder tree. |
+| **Key custody** | Content keys are randomly generated per drive and wrapped by the device master key. They never leave the device unwrapped. |
+| **Recovery** | Content keys can be backed up to your private channel sealed with your passphrase (`PBKDF2`, 600,000 iterations). |
 
-Someone who reads the channel without your key learns only the file count,
-sizes and timestamps. The passphrase has no reset path, which is the point, so
-set a hint when you create it and keep the passphrase out of the hint.
+> **Important:** The recovery passphrase cannot be reset. Keep it somewhere safe and avoid writing it directly in your hint.
 
-## Good to know
+---
 
-- A file past Telegram's per-file cap is stored as several messages, so opening
-  it in the Telegram app shows the parts rather than the whole file. Only
-  TeleDrive puts it back together.
-- Streaming authenticates the frames it plays, not the whole file. Downloading
-  verifies everything, so use it when integrity matters more than starting fast.
-- Telegram cannot rename a document inside a sent message, so a rename updates
-  the caption manifest, which is what a rebuild reads.
-- TDLib cannot resume a single upload, so pausing one that fits in one message
-  restarts it. A split upload resumes at the last completed part, and downloads
-  always resume.
+## Good to Know
+
+- **Forwarded files:** Forward documents directly into your private drive channel in Telegram and refresh the app to index them without re-uploading. (Compressed media messages are skipped; send as *File/Document*.)
+- **Renaming:** Because Telegram does not rename sent documents in place, renames update the caption manifest used during index rebuilds.
+- **Resuming transfers:** Downloads always resume. Single-message uploads restart if paused, while split uploads resume from the last completed part.
+- **Existing profile compatibility:** The desktop app preserves the existing local data directory (`%APPDATA%\TeleDrive`, `~/.local/share/TeleDrive`, `~/Library/Application Support/TeleDrive`) so existing sessions and indexed databases continue working seamlessly.
+
+---
 
 ## Testing
 
 ```bash
-./gradlew :shared:desktopTest :ui:desktopTest  # Crypto, key backup, sync, backup
-                                               # decisions, naming, view models
-./gradlew testDebugUnitTest                    # Android query building and DI graph
-./gradlew connectedDebugAndroidTest            # Room DAO behaviour on a device
-./gradlew :desktop:test                        # Desktop DI graph and platform seams
+# Shared logic, crypto, sync, transfer queue & desktop UI tests
+./gradlew :shared:desktopTest :ui:desktopTest
+
+# Desktop DI graph and platform seams
+./gradlew :desktop:test
+
+# Android unit tests & compilation
+./gradlew :android:compileDebugKotlin
+./gradlew testDebugUnitTest
 ```
+
+To export desktop dashboard QA screenshots during `:ui:desktopTest`, set `INVENTOR_TECH_QA_SCREENSHOTS` to an output folder before running the test task.
+
+---
 
 ## Contributing
 
-Issues and pull requests are welcome. Keep the dependency rule intact, match the
-surrounding code style, and add tests for changes in the domain or crypto
-packages of `shared/`.
+Contributions are welcome! Please keep the module dependency rules intact, follow the surrounding Kotlin/Compose style, and include unit tests for changes in `shared/` or desktop UI flows in `ui/`.
+
+---
 
 ## License
 
-[Apache License 2.0](LICENSE).
+This repository uses **dual/layered open-source licensing** to respect both upstream obligations and Inventor Tech's original contributions:
 
-TDLib is BSL-1.0. The prebuilt Android wrapper (`tdlibx/td`) is Apache-2.0.
+- **Apache License 2.0** — [`LICENSE`](LICENSE): Applies to the base codebase, upstream components (`Copyright 2026 Mahmudul Hasan Khan`), and modifications integrated into Apache-2.0 files (`Modifications Copyright 2026 Inventor Tech (Jakir Hossen)`).
+- **MIT License** — [`LICENSE-MIT`](LICENSE-MIT): Applies to original contributions, the desktop dashboard redesign, branding assets, and documentation authored by **Inventor Tech (Jakir Hossen)** where separable from Apache-2.0-licensed files.
+- **Third-Party Notices** — [`NOTICE`](NOTICE): Full attribution summary including `TDLib` (BSL-1.0), `tdlibx/td` (Apache-2.0), and `tdlight-java` (Apache-2.0).
 
 ---
 
 <div align="center">
-<sub>© 2026 Inventor Tech. Inventor Tech Cloud Drive is an independent product, not affiliated with or endorsed by Telegram.</sub>
+  <sub>© 2026 <strong>Inventor Tech</strong> · Independent software, not affiliated with or endorsed by Telegram.</sub>
 </div>
