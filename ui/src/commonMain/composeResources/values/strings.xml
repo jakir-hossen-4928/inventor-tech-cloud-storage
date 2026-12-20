@@ -665,6 +665,11 @@
     <string name="transfers_pause">Pause all</string>
     <string name="transfers_queued_running_paused_failed">Queued, running, paused and failed transfers are canceled. Files already uploaded stay in Telegram.</string>
     <string name="transfers_resume">Resume all</string>
+    <string name="transfers_saving_to">Files are saved to %1$s</string>
+    <string name="transfer_state_cancelled">Canceled</string>
+    <string name="transfer_state_completed">Completed</string>
+    <string name="transfer_state_paused">Paused</string>
+    <string name="transfer_state_queued">Queued</string>
     <string name="transfers_section_active">Active</string>
     <string name="transfers_section_finished">Finished</string>
     <string name="transfers_section_paused">Paused</string>

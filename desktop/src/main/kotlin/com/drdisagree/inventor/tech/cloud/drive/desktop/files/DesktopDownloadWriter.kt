@@ -67,6 +67,8 @@ class DesktopDownloadWriter(
         )
     }.getOrNull()
 
+    override fun rootPath(): String? = runCatching { directoryFor(null).absolutePath }.getOrNull()
+
     private fun directoryFor(folderPath: String?): File {
         val configured = runBlocking { settingsRepository.preferences.first() }.downloadDirectory
         val base = configured?.let(::File)

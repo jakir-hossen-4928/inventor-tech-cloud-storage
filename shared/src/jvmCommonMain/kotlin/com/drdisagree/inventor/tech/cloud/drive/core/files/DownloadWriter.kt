@@ -26,4 +26,7 @@ interface DownloadWriter {
         sizeBytes: Long,
         contentHash: String
     ): String? = null
+
+    /** Absolute folder downloads land in, shown to the user; null when it cannot be resolved. */
+    fun rootPath(): String? = null
 }

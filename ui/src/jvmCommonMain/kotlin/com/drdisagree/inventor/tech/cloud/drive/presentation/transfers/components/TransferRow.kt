@@ -49,6 +49,10 @@ import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_eta_seconds
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_stage_joining
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_stage_sealing
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_stage_verifying
+import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_state_cancelled
+import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_state_completed
+import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_state_paused
+import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_state_queued
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_type_backup
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_type_download
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfer_type_restore
@@ -99,7 +103,16 @@ internal fun TransferRow(
                             )
                             append(" · ")
                             append(Formatters.bytes(transfer.sizeBytes))
-                            transfer.errorMessage?.let {
+                            // A queued row has no bar yet, so without a word it reads as if
+                            // nothing is happening.
+                            val status = transfer.errorMessage ?: when (transfer.state) {
+                                TransferState.QUEUED -> stringResource(Res.string.transfer_state_queued)
+                                TransferState.PAUSED -> stringResource(Res.string.transfer_state_paused)
+                                TransferState.COMPLETED -> stringResource(Res.string.transfer_state_completed)
+                                TransferState.CANCELLED -> stringResource(Res.string.transfer_state_cancelled)
+                                else -> null
+                            }
+                            status?.let {
                                 append(" · ")
                                 append(it)
                             }

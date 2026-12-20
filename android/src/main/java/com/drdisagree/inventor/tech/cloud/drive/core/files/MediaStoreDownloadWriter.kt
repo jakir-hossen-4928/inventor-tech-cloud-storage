@@ -72,6 +72,8 @@ class MediaStoreDownloadWriter(
         }
     }.onFailure { SafeLog.w(TAG, "Could not look for an existing copy", it) }.getOrNull()
 
+    override fun rootPath(): String? = runCatching { directoryFor(null).absolutePath }.getOrNull()
+
     @RequiresApi(Build.VERSION_CODES.Q)
     private fun findThroughMediaStore(
         fileName: String,

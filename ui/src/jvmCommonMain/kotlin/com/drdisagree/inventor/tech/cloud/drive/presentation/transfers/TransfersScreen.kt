@@ -37,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.drdisagree.inventor.tech.cloud.drive.domain.model.TransferTask
@@ -80,6 +81,7 @@ import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_no_transfers
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_pause
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_queued_running_paused_failed
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_resume
+import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_saving_to
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_section_active
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_section_finished
 import com.drdisagree.inventor.tech.cloud.drive.resources.transfers_section_paused
@@ -276,6 +278,22 @@ fun TransfersScreen(
                         )
                     }
                 }
+            }
+            viewModel.downloadRoot?.let { root ->
+                Text(
+                    text = stringResource(Res.string.transfers_saving_to, root),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp)
+                        .padding(
+                            top = if (desktop) 8.dp else padding.calculateTopPadding() + 12.dp,
+                            bottom = 4.dp
+                        )
+                )
             }
             Box(Modifier.weight(1f)) {
                 LazyColumn(

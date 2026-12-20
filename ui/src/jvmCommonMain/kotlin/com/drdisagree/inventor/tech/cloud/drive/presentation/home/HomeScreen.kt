@@ -203,7 +203,10 @@ fun HomeScreen(
             onOpenAllFiles = onOpenAllFiles,
             onOpenFolder = onOpenFolder,
             onOpenFile = onOpenFile,
-            onDownload = viewModel::download,
+            onDownload = { id ->
+                viewModel.download(id)
+                onOpenTransfers()
+            },
             onOpenTransfers = onOpenTransfers,
             onOpenChannels = onOpenChannels,
             onOpenCategory = onOpenCategory,

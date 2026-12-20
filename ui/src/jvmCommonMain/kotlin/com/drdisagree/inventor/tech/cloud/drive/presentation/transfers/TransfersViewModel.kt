@@ -2,6 +2,7 @@ package com.drdisagree.inventor.tech.cloud.drive.presentation.transfers
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.drdisagree.inventor.tech.cloud.drive.core.files.DownloadWriter
 import com.drdisagree.inventor.tech.cloud.drive.data.repository.ActiveChannel
 import com.drdisagree.inventor.tech.cloud.drive.domain.model.TransferSection
 import com.drdisagree.inventor.tech.cloud.drive.domain.model.TransferTask
@@ -17,8 +18,13 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalCoroutinesApi::class)
 class TransfersViewModel(
     private val transferRepository: TransferRepository,
-    private val activeChannel: ActiveChannel
+    private val activeChannel: ActiveChannel,
+    downloadWriter: DownloadWriter
 ) : ViewModel() {
+
+    /** Destination folder, shown on screen so users know where downloads land. */
+    val downloadRoot: String? = downloadWriter.rootPath()
+
     val activeProgress = activeChannel.observe().flatMapLatest { chatId ->
         transferRepository.observeActiveProgress(chatId)
     }
