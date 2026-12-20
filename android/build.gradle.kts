@@ -7,13 +7,13 @@ plugins {
 }
 
 android {
-    namespace = "com.drdisagree.teledrive"
+    namespace = "com.drdisagree.inventor.tech.cloud.drive"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
-        applicationId = "com.drdisagree.teledrive"
+        applicationId = "com.drdisagree.inventor.tech.cloud.drive"
         minSdk = 26
         targetSdk = 37
         versionCode = libs.versions.appVersionCode.get().toInt()

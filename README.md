@@ -6,7 +6,7 @@
 
 **Private, zero-server cloud storage built on your own Telegram account — for Windows, Linux, macOS, and Android.**
 
-Owned and maintained by **Inventor Tech**.
+Owned, built, and maintained by **Inventor Tech** as the company's internal cloud drive.
 
 [![Version](https://img.shields.io/badge/version-1.8.1-3E63DD?style=for-the-badge)](https://github.com/jakir-hossen-4928/inventor-tech-cloud-storage)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-12A150?style=for-the-badge&logo=android&logoColor=white)](#requirements)
@@ -34,8 +34,6 @@ Owned and maintained by **Inventor Tech**.
 - **Offline-ready index:** A local Room database keeps browsing, search, and folder navigation instant.
 - **One codebase, four platforms:** Built with Kotlin Multiplatform and Compose Multiplatform for Windows, Linux, macOS, and Android.
 
-<p align="right"><sub>Additional translations: <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.pt-BR.md">Português (BR)</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.ar.md">العربية</a> · <a href="docs/README.hi.md">हिन्दी</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/README.ko.md">한국어</a></sub></p>
-
 ---
 
 ## Screenshots
@@ -45,15 +43,6 @@ Owned and maintained by **Inventor Tech**.
 | Light Theme | Dark Theme |
 | :---: | :---: |
 | <img src=".github/screenshots/desktop-light.png" alt="Inventor Tech Cloud Drive desktop dashboard in light mode" width="100%"> | <img src=".github/screenshots/desktop-dark.png" alt="Inventor Tech Cloud Drive desktop dashboard in dark mode" width="100%"> |
-
-### Mobile Experience
-
-<div align="center">
-  <img src=".github/screenshots/1.png" width="23%" alt="Home screen">
-  <img src=".github/screenshots/2.png" width="23%" alt="Files browser">
-  <img src=".github/screenshots/3.png" width="23%" alt="Gallery view">
-  <img src=".github/screenshots/4.png" width="23%" alt="Settings screen">
-</div>
 
 ---
 
@@ -182,7 +171,7 @@ inventor-tech-cloud-storage/
 - **Forwarded files:** Forward documents directly into your private drive channel in Telegram and refresh the app to index them without re-uploading. (Compressed media messages are skipped; send as *File/Document*.)
 - **Renaming:** Because Telegram does not rename sent documents in place, renames update the caption manifest used during index rebuilds.
 - **Resuming transfers:** Downloads always resume. Single-message uploads restart if paused, while split uploads resume from the last completed part.
-- **Existing profile compatibility:** The desktop app preserves the existing local data directory (`%APPDATA%\TeleDrive`, `~/.local/share/TeleDrive`, `~/Library/Application Support/TeleDrive`) so existing sessions and indexed databases continue working seamlessly.
+- **Profile directory:** Sessions, the indexed database, and settings live in `%APPDATA%\InventorTechCloudDrive` (`~/.local/share/InventorTechCloudDrive` on Linux, `~/Library/Application Support/InventorTechCloudDrive` on macOS). The product rename starts a fresh profile; data written under the pre-rename `TeleDrive` folder is not migrated.
 
 ---
 
@@ -201,12 +190,6 @@ inventor-tech-cloud-storage/
 ```
 
 To export desktop dashboard QA screenshots during `:ui:desktopTest`, set `INVENTOR_TECH_QA_SCREENSHOTS` to an output folder before running the test task.
-
----
-
-## Contributing
-
-Contributions are welcome! Please keep the module dependency rules intact, follow the surrounding Kotlin/Compose style, and include unit tests for changes in `shared/` or desktop UI flows in `ui/`.
 
 ---
 

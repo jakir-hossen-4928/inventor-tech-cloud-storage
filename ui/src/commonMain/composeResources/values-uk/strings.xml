@@ -294,7 +294,7 @@
     <string name="onboarding_allow_media">Дозволити доступ до медіа</string>
     <string name="onboarding_files_access_covers_documents">Доступ до всіх файлів охоплює документи, завантаження та папки на SD-карті. Без нього для цих папок не можна створити резервну копію.</string>
     <string name="onboarding_storage_access">Доступ до сховища</string>
-    <string name="onboarding_teledrive_needs_media_files">Inventor Tech Cloud Drive потрібен доступ до медіа та файлів, щоб створювати їх резервні копії, і до сповіщень, щоб показувати хід передавання.</string>
+    <string name="onboarding_cloud_drive_needs_media_files">Inventor Tech Cloud Drive потрібен доступ до медіа та файлів, щоб створювати їх резервні копії, і до сповіщень, щоб показувати хід передавання.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">Файлів у цьому каналі: %1$d</string>
@@ -303,7 +303,7 @@
     <string name="onboarding_drive_ready">Ваш диск готовий</string>
     <string name="onboarding_looking_for_drives">Шукаємо ваші диски</string>
     <string name="onboarding_no_drive_yet">Не вдалося створити диск</string>
-    <string name="onboarding_pick_drive_desc">У вашому акаунті вже є канали TeleDrive. Виберіть, який відкрити на цьому пристрої; змінити його або додати інші можна в Налаштуваннях.</string>
+    <string name="onboarding_pick_drive_desc">У вашому акаунті вже є канали InventorTechCloudDrive. Виберіть, який відкрити на цьому пристрої; змінити його або додати інші можна в Налаштуваннях.</string>
     <string name="onboarding_single_drive_desc">Резервні копії файлів зберігаються в цьому приватному каналі вашого акаунта. Інші диски можна додати пізніше в Налаштуваннях.</string>
 
     <!-- Onboarding: backup setup -->
@@ -675,7 +675,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Створіть його, і Inventor Tech Cloud Drive зберігатиме ваші файли в цьому приватному каналі.</string>
+    <string name="channels_create_one_cloud_drive_store">Створіть його, і Inventor Tech Cloud Drive зберігатиме ваші файли в цьому приватному каналі.</string>
     <string name="channels_creates_private_channel_account">Створює приватний канал у вашому акаунті. Назва допоможе розрізняти диски.</string>
     <string name="channels_creating_drive">Створення диска</string>
     <string name="channels_delete_confirm_hint">Введіть %1$s для підтвердження</string>
@@ -735,7 +735,7 @@
     <string name="settings_rebuild_index_telegram">Перебудувати індекс із Telegram</string>
     <string name="settings_removes_session_stored_api">Видаляє сеанс і збережені облікові дані API</string>
     <string name="settings_restores_file_list">Відновлює список файлів із каналу сховища</string>
-    <string name="settings_shown_channels_private_owned">Показано приватні канали, власником яких є ви, з назвою TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Показано приватні канали, власником яких є ви, з назвою InventorTechCloudDrive.</string>
     <string name="settings_state_connected">Підключено</string>
     <string name="settings_state_connecting">Підключення</string>
     <string name="settings_state_syncing">Синхронізація</string>
@@ -784,7 +784,7 @@
     <string name="settings_clear_cache_action">Очистити кеш</string>
     <string name="settings_clear_cache_title">Очистити кеш?</string>
     <string name="settings_download_location">Папка завантажень</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Inventor Tech Cloud Drive</string>
     <string name="settings_download_location_reset">Скинути папку завантажень</string>
     <string name="settings_free_up_subtitle">%1$s файлів із резервною копією зберігається локально</string>
     <string name="settings_free_up_none">Файли з резервною копією не займають місця на пристрої</string>
@@ -793,7 +793,7 @@
     <string name="settings_free_up_space_started">Звільнення місця у фоні</string>
     <string name="settings_free_up_space_title">Звільнити %1$s?</string>
     <string name="settings_keep_folder_structure">Зберігати структуру папок</string>
-    <string name="settings_keep_folder_structure_summary">Відтворює папки TeleDrive під час завантаження. Якщо вимкнено, файли зберігаються просто в папці TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Відтворює папки InventorTechCloudDrive під час завантаження. Якщо вимкнено, файли зберігаються просто в папці InventorTechCloudDrive.</string>
     <string name="settings_delete_after_upload">Видаляти локальну копію після копіювання</string>
     <string name="settings_delete_after_upload_summary">Видаляє файл із цього пристрою, щойно він збережений у каналі і його хеш збігається. Файли, доступні офлайн, ніколи не видаляються.</string>
     <string name="settings_delete_after_upload_confirm">Видаляти локальні копії після резервного копіювання?</string>

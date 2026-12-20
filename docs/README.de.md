@@ -21,7 +21,7 @@ Sichern und durchsuchen Sie Ihre Dateien mit einem privaten Telegram-Kanal als S
 
 ## Inhalt
 
-- [Über TeleDrive](#über-teledrive) · [Funktionen](#funktionen) · [Screenshots](#screenshots)
+- [Über Inventor Tech Cloud Drive](#über-inventor-tech-cloud-drive) · [Funktionen](#funktionen) · [Screenshots](#screenshots)
 - **Installation**: [Windows](#windows) · [Linux (x86_64)](#linux-x86_64) · [macOS (Apple Silicon)](#macos-apple-silicon) · [Android](#android)
 - [Voraussetzungen](#voraussetzungen) · [Erste Schritte](#erste-schritte) · [Desktop-App paketieren](#desktop-app-paketieren)
 - [Vorhandene Dateien übernehmen](#vorhandene-dateien-übernehmen) · [Gut zu wissen](#gut-zu-wissen)
@@ -30,10 +30,10 @@ Sichern und durchsuchen Sie Ihre Dateien mit einem privaten Telegram-Kanal als S
 
 ---
 
-## Über TeleDrive
+## Über Inventor Tech Cloud Drive
 
-TeleDrive speichert Ihre Dateien in einem privaten Telegram-Kanal in Ihrem eigenen
-Konto. Es gibt keinen TeleDrive-Server und kein Konto, das Sie bei uns anlegen
+Inventor Tech Cloud Drive speichert Ihre Dateien in einem privaten Telegram-Kanal in Ihrem eigenen
+Konto. Es gibt keinen Inventor Tech Cloud Drive-Server und kein Konto, das Sie bei uns anlegen
 müssen. Die App führt einen lokalen Index, damit Durchsuchen und Suche schnell
 bleiben und auch offline funktionieren.
 
@@ -66,11 +66,11 @@ Laufwerk.
 
 ### Windows
 
-Laden Sie `TeleDrive-<version>.msi` / `TeleDrive-<version>.exe` von der [Release-Seite](../../../releases)
+Laden Sie `Inventor Tech Cloud Drive-<version>.msi` / `Inventor Tech Cloud Drive-<version>.exe` von der [Release-Seite](../../../releases)
 herunter und führen Sie die Datei aus. Die Installation erfolgt pro Benutzer ohne
 Administratorabfrage, legt Verknüpfungen im Startmenü und auf dem Desktop an und
 lässt sich über die Windows-Einstellungen deinstallieren. Sitzung und
-Einstellungen liegen in `%APPDATA%\TeleDrive` und bleiben bei einer
+Einstellungen liegen in `%APPDATA%\InventorTechCloudDrive` und bleiben bei einer
 Neuinstallation erhalten.
 
 ### Linux (x86_64)
@@ -80,43 +80,43 @@ enthalten, Sie müssen nichts weiter installieren.
 
 **AppImage** (die meisten Distributionen ab 2022)
 
-1. Laden Sie `TeleDrive-<version>-x86_64.AppImage` herunter.
+1. Laden Sie `InventorTechCloudDrive-<version>-x86_64.AppImage` herunter.
 2. Machen Sie die Datei ausführbar: Rechtsklick → **Properties** → **Allow executing file as
-   program** oder `chmod +x TeleDrive-<version>-x86_64.AppImage`.
+   program** oder `chmod +x InventorTechCloudDrive-<version>-x86_64.AppImage`.
 3. Doppelklicken Sie darauf.
 
 **.deb** (Ubuntu 24.04, Debian 13 oder neuer)
 
 ```bash
-sudo apt install ./teledrive_<version>_amd64.deb
+sudo apt install ./inventor-tech-cloud-drive_<version>_amd64.deb
 ```
 
 **.rpm** (Fedora)
 
 ```bash
-sudo dnf install ./teledrive-<version>.x86_64.rpm
+sudo dnf install ./inventor-tech-cloud-drive-<version>.x86_64.rpm
 ```
 
-Öffnen Sie TeleDrive dann über das Anwendungsmenü.
+Öffnen Sie Inventor Tech Cloud Drive dann über das Anwendungsmenü.
 
-Sitzung und Einstellungen liegen in `~/.local/share/TeleDrive`.
+Sitzung und Einstellungen liegen in `~/.local/share/InventorTechCloudDrive`.
 
 ### macOS (Apple Silicon)
 
-Laden Sie `TeleDrive-<version>.dmg` von der [Release-Seite](../../../releases)
-herunter, öffnen Sie die Datei und ziehen Sie TeleDrive in den Ordner Programme.
+Laden Sie `Inventor Tech Cloud Drive-<version>.dmg` von der [Release-Seite](../../../releases)
+herunter, öffnen Sie die Datei und ziehen Sie Inventor Tech Cloud Drive in den Ordner Programme.
 Der Build läuft nur auf Apple Silicon, weil es die native Telegram-Bibliothek,
-die TeleDrive nutzt, nicht für Intel-Macs gibt.
+die Inventor Tech Cloud Drive nutzt, nicht für Intel-Macs gibt.
 
 Die App ist nicht mit einer Apple Developer ID signiert, daher blockiert
 Gatekeeper sie beim ersten Start. Entfernen Sie einmal das Quarantäne-Flag, danach
 öffnet sie sich normal:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/TeleDrive.app
+xattr -dr com.apple.quarantine /Applications/InventorTechCloudDrive.app
 ```
 
-Sitzung und Einstellungen liegen in `~/Library/Application Support/TeleDrive`.
+Sitzung und Einstellungen liegen in `~/Library/Application Support/InventorTechCloudDrive`.
 
 Die Medienvorschau funktioniert sofort. Wie beim Windows-Build bringt die App eine
 eigene Kopie von libVLC mit, Sie müssen also nichts weiter installieren. Falls sie
@@ -131,11 +131,11 @@ sind nach CPU-Architektur getrennt, wählen Sie also den passenden für Ihr Ger�
 
 | APK | Verwenden, wenn |
 | --- | --- |
-| `TeleDrive-<version>-arm64-v8a-release.apk` | Fast jedes Smartphone der letzten Jahre |
-| `TeleDrive-<version>-armeabi-v7a-release.apk` | Ältere 32-Bit-Geräte |
-| `TeleDrive-<version>-x86_64-release.apk` | 64-Bit-Emulatoren und x86-Chromebooks |
-| `TeleDrive-<version>-x86-release.apk` | 32-Bit-x86, selten außer bei älteren Emulatoren |
-| `TeleDrive-<version>-universal-release.apk` | Sie sind unsicher oder installieren an einem ungewöhnlichen Ort |
+| `Inventor Tech Cloud Drive-<version>-arm64-v8a-release.apk` | Fast jedes Smartphone der letzten Jahre |
+| `Inventor Tech Cloud Drive-<version>-armeabi-v7a-release.apk` | Ältere 32-Bit-Geräte |
+| `Inventor Tech Cloud Drive-<version>-x86_64-release.apk` | 64-Bit-Emulatoren und x86-Chromebooks |
+| `Inventor Tech Cloud Drive-<version>-x86-release.apk` | 32-Bit-x86, selten außer bei älteren Emulatoren |
+| `Inventor Tech Cloud Drive-<version>-universal-release.apk` | Sie sind unsicher oder installieren an einem ungewöhnlichen Ort |
 
 Die universelle APK enthält alle Architekturen auf einmal. Nehmen Sie daher lieber
 einen spezifischen Build, sofern Sie die Ausweichlösung nicht brauchen. Den
@@ -154,7 +154,7 @@ So erhalten Sie die Zugangsdaten: Melden Sie sich bei
 [my.telegram.org](https://my.telegram.org) an, öffnen Sie *API development tools*
 und geben Sie einen App-Namen und einen Kurznamen ein. Alles Sinnvolle
 funktioniert, Plattform und Beschreibung spielen keine Rolle. Die Seite zeigt dann
-eine **api_id** und einen **api_hash** an. Genau danach fragt TeleDrive beim
+eine **api_id** und einen **api_hash** an. Genau danach fragt Inventor Tech Cloud Drive beim
 ersten Start.
 
 Sie geben API-ID und Hash zur Laufzeit ein, und sie werden verschlüsselt auf dem
@@ -206,14 +206,14 @@ in Ihrer globalen `~/.gradle/gradle.properties` auf ein vollständiges JDK, dann
 ./gradlew :desktop:createDistributable  # portable app folder
 ```
 
-`packageDebUser` erzeugt `desktop/build/deb/teledrive_<version>_amd64.deb`. Es
+`packageDebUser` erzeugt `desktop/build/deb/inventor-tech-cloud-drive_<version>_amd64.deb`. Es
 bettet per jlink eine JVM-Laufzeit ein und deklariert seine Debian-Abhängigkeiten,
-sodass Endnutzer nur `sudo apt install ./teledrive_<version>_amd64.deb` brauchen.
+sodass Endnutzer nur `sudo apt install ./inventor-tech-cloud-drive_<version>_amd64.deb` brauchen.
 libVLC ist unter Linux nicht enthalten, sondern wird als Paketabhängigkeit
 nachinstalliert.
 
 `packageAppImage` erzeugt
-`desktop/build/appimage/TeleDrive-<version>-x86_64.AppImage` aus demselben
+`desktop/build/appimage/InventorTechCloudDrive-<version>-x86_64.AppImage` aus demselben
 App-Ordner und bündelt das auf dem Build-Rechner installierte libVLC samt den
 Bibliotheken, die seine Plugins brauchen. Es führt
 [`desktop/packaging/linux/build-appimage.sh`](../desktop/packaging/linux/build-appimage.sh)
@@ -229,13 +229,13 @@ minimale glibc-Version; Release-Builds verwenden Ubuntu 22.04.
 ## Vorhandene Dateien übernehmen
 
 Sie haben schon Dateien in einem Kanal, einer Gruppe oder in Gespeicherte
-Nachrichten? Leiten Sie sie an das Laufwerk weiter, das TeleDrive erstellt hat,
+Nachrichten? Leiten Sie sie an das Laufwerk weiter, das Inventor Tech Cloud Drive erstellt hat,
 und sie erscheinen nach der nächsten Synchronisierung in der App. Das Weiterleiten
 passiert auf den Servern von Telegram, daher wird nichts erneut herunter- oder
 hochgeladen, und Dateien jeder Größe sind in Sekunden da.
 
 Wählen Sie die Nachrichten in der Telegram-App aus, leiten Sie sie an Ihren
-TeleDrive-Kanal weiter und ziehen Sie in TeleDrive zum Aktualisieren nach unten.
+Inventor Tech Cloud Drive-Kanal weiter und ziehen Sie in Inventor Tech Cloud Drive zum Aktualisieren nach unten.
 
 Was Sie bei weitergeleiteten Dateien erwartet:
 
@@ -243,7 +243,7 @@ Was Sie bei weitergeleiteten Dateien erwartet:
   oder Video, das normal gesendet wurde, hat Telegram zu einer Mediennachricht
   komprimiert, und diese werden übersprungen. Leiten Sie stattdessen die
   Originaldatei weiter.
-- **Beschriftungen werden ersetzt.** TeleDrive speichert Name, Ordner und
+- **Beschriftungen werden ersetzt.** Inventor Tech Cloud Drive speichert Name, Ordner und
   Markierungen jeder Datei in der Beschriftung, daher überschreibt das erste
   Umbenennen, Verschieben oder Löschen den Text der Nachricht.
 - **Es wird keine Prüfsumme gespeichert**, da die Datei nie lokal gelesen wird.
@@ -297,7 +297,7 @@ Sie die Passphrase nicht in den Hinweis.
 
 - Eine Datei über Telegrams Größenlimit pro Datei wird als mehrere Nachrichten
   gespeichert. In der Telegram-App sehen Sie daher die Teile statt der ganzen
-  Datei. Nur TeleDrive setzt sie wieder zusammen.
+  Datei. Nur Inventor Tech Cloud Drive setzt sie wieder zusammen.
 - Streaming prüft die abgespielten Frames, nicht die ganze Datei. Beim
   Herunterladen wird alles geprüft; nutzen Sie es, wenn Integrität wichtiger ist
   als ein schneller Start.
@@ -333,5 +333,5 @@ TDLib steht unter BSL-1.0. Der vorkompilierte Android-Wrapper (`tdlibx/td`) steh
 ---
 
 <div align="center">
-<sub>TeleDrive ist ein unabhängiges Projekt und steht in keiner Verbindung zu Telegram und wird nicht von Telegram unterstützt.</sub>
+<sub>Inventor Tech Cloud Drive ist ein unabhängiges Projekt und steht in keiner Verbindung zu Telegram und wird nicht von Telegram unterstützt.</sub>
 </div>

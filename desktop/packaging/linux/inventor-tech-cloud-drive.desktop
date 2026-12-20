@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Inventor Tech Cloud Drive
+Comment=Cloud storage backed by your Telegram account
+Exec=InventorTechCloudDrive
+Icon=inventor-tech-cloud-drive
+Categories=Network;FileTransfer;
+Terminal=false

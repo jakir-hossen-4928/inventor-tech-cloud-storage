@@ -240,7 +240,7 @@
     <string name="onboarding_allow_media">Cho phép truy cập phương tiện</string>
     <string name="onboarding_files_access_covers_documents">Quyền truy cập mọi tệp bao gồm tài liệu, tải xuống và thư mục thẻ SD. Nếu không có quyền này, các thư mục đó không thể được sao lưu.</string>
     <string name="onboarding_storage_access">Quyền truy cập bộ nhớ</string>
-    <string name="onboarding_teledrive_needs_media_files">Inventor Tech Cloud Drive cần quyền truy cập phương tiện và tệp để sao lưu chúng, và quyền thông báo để hiển thị tiến trình truyền tải.</string>
+    <string name="onboarding_cloud_drive_needs_media_files">Inventor Tech Cloud Drive cần quyền truy cập phương tiện và tệp để sao lưu chúng, và quyền thông báo để hiển thị tiến trình truyền tải.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d tệp trong kênh này</string>
@@ -249,7 +249,7 @@
     <string name="onboarding_drive_ready">Ổ đĩa của bạn đã sẵn sàng</string>
     <string name="onboarding_looking_for_drives">Đang tìm ổ đĩa của bạn</string>
     <string name="onboarding_no_drive_yet">Không thể tạo ổ đĩa</string>
-    <string name="onboarding_pick_drive_desc">Tài khoản của bạn đã có kênh TeleDrive. Chọn kênh để mở trên thiết bị này; bạn có thể chuyển hoặc thêm trong Cài đặt.</string>
+    <string name="onboarding_pick_drive_desc">Tài khoản của bạn đã có kênh InventorTechCloudDrive. Chọn kênh để mở trên thiết bị này; bạn có thể chuyển hoặc thêm trong Cài đặt.</string>
     <string name="onboarding_single_drive_desc">Tệp được sao lưu vào kênh riêng tư này trên tài khoản của bạn. Bạn có thể thêm ổ đĩa sau trong Cài đặt.</string>
 
     <!-- Onboarding: backup setup -->
@@ -615,7 +615,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Tạo một ổ đĩa và Inventor Tech Cloud Drive sẽ lưu tệp của bạn trong kênh riêng tư đó.</string>
+    <string name="channels_create_one_cloud_drive_store">Tạo một ổ đĩa và Inventor Tech Cloud Drive sẽ lưu tệp của bạn trong kênh riêng tư đó.</string>
     <string name="channels_creates_private_channel_account">Tạo một kênh riêng tư trên tài khoản của bạn. Tên giúp bạn phân biệt các ổ đĩa.</string>
     <string name="channels_creating_drive">Đang tạo ổ đĩa</string>
     <string name="channels_delete_confirm_hint">Nhập %1$s để xác nhận</string>
@@ -675,7 +675,7 @@
     <string name="settings_rebuild_index_telegram">Tạo lại chỉ mục từ Telegram</string>
     <string name="settings_removes_session_stored_api">Xóa phiên và thông tin API đã lưu</string>
     <string name="settings_restores_file_list">Khôi phục danh sách tệp từ kênh lưu trữ của bạn</string>
-    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, do bạn sở hữu và có tên TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Các kênh hiển thị là kênh riêng tư, do bạn sở hữu và có tên InventorTechCloudDrive.</string>
     <string name="settings_state_connected">Đã kết nối</string>
     <string name="settings_state_connecting">Đang kết nối</string>
     <string name="settings_state_syncing">Đang đồng bộ</string>
@@ -724,7 +724,7 @@
     <string name="settings_clear_cache_action">Xóa bộ nhớ đệm</string>
     <string name="settings_clear_cache_title">Xóa bộ nhớ đệm?</string>
     <string name="settings_download_location">Vị trí tải xuống</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Inventor Tech Cloud Drive</string>
     <string name="settings_download_location_reset">Đặt lại vị trí tải xuống</string>
     <string name="settings_free_up_subtitle">%1$s tệp đã sao lưu đang nằm trên thiết bị</string>
     <string name="settings_free_up_none">Không có tệp đã sao lưu nào chiếm dung lượng trên thiết bị</string>
@@ -733,7 +733,7 @@
     <string name="settings_free_up_space_started">Đang giải phóng dung lượng trong nền</string>
     <string name="settings_free_up_space_title">Giải phóng %1$s?</string>
     <string name="settings_keep_folder_structure">Giữ cấu trúc thư mục</string>
-    <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục TeleDrive khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Tạo lại các thư mục InventorTechCloudDrive khi tải xuống. Khi tắt, tệp được lưu trực tiếp vào thư mục InventorTechCloudDrive.</string>
     <string name="settings_delete_after_upload">Xóa khỏi thiết bị sau khi sao lưu</string>
     <string name="settings_delete_after_upload_summary">Xóa tệp khỏi thiết bị này khi tệp đã được lưu trong kênh và mã hash vẫn khớp. Tệp dùng khi không có mạng không bao giờ bị xóa.</string>
     <string name="settings_delete_after_upload_confirm">Xóa bản sao cục bộ sau khi sao lưu?</string>

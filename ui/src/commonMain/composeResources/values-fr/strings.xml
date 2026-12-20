@@ -276,7 +276,7 @@
     <string name="onboarding_allow_media">Autoriser l'accès aux médias</string>
     <string name="onboarding_files_access_covers_documents">L'accès à tous les fichiers couvre les documents, les téléchargements et les dossiers de la carte SD. Sans lui, ces dossiers ne peuvent pas être sauvegardés.</string>
     <string name="onboarding_storage_access">Accès au stockage</string>
-    <string name="onboarding_teledrive_needs_media_files">Inventor Tech Cloud Drive a besoin de vos médias et de vos fichiers pour les sauvegarder, et des notifications pour afficher la progression des transferts.</string>
+    <string name="onboarding_cloud_drive_needs_media_files">Inventor Tech Cloud Drive a besoin de vos médias et de vos fichiers pour les sauvegarder, et des notifications pour afficher la progression des transferts.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d fichiers dans ce canal</string>
@@ -285,7 +285,7 @@
     <string name="onboarding_drive_ready">Votre Drive est prêt</string>
     <string name="onboarding_looking_for_drives">Recherche de vos Drives</string>
     <string name="onboarding_no_drive_yet">Impossible de créer un Drive</string>
-    <string name="onboarding_pick_drive_desc">Votre compte a déjà des canaux TeleDrive. Choisissez celui à ouvrir sur cet appareil ; vous pourrez changer ou en ajouter d'autres dans les Paramètres.</string>
+    <string name="onboarding_pick_drive_desc">Votre compte a déjà des canaux InventorTechCloudDrive. Choisissez celui à ouvrir sur cet appareil ; vous pourrez changer ou en ajouter d'autres dans les Paramètres.</string>
     <string name="onboarding_single_drive_desc">Les fichiers sont sauvegardés dans ce canal privé de votre compte. Vous pourrez ajouter d'autres Drives plus tard dans les Paramètres.</string>
 
     <!-- Onboarding: backup setup -->
@@ -655,7 +655,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Créez-en un et Inventor Tech Cloud Drive stockera vos fichiers dans ce canal privé.</string>
+    <string name="channels_create_one_cloud_drive_store">Créez-en un et Inventor Tech Cloud Drive stockera vos fichiers dans ce canal privé.</string>
     <string name="channels_creates_private_channel_account">Crée un canal privé sur votre compte. Le nom vous aide à distinguer vos Drives.</string>
     <string name="channels_creating_drive">Création du Drive</string>
     <string name="channels_delete_confirm_hint">Saisissez %1$s pour confirmer</string>
@@ -715,7 +715,7 @@
     <string name="settings_rebuild_index_telegram">Reconstruire l'index depuis Telegram</string>
     <string name="settings_removes_session_stored_api">Supprime la session et les identifiants API enregistrés</string>
     <string name="settings_restores_file_list">Restaure la liste des fichiers depuis votre canal de stockage</string>
-    <string name="settings_shown_channels_private_owned">Les canaux affichés sont privés, vous appartiennent et sont nommés TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Les canaux affichés sont privés, vous appartiennent et sont nommés InventorTechCloudDrive.</string>
     <string name="settings_state_connected">Connecté</string>
     <string name="settings_state_connecting">Connexion</string>
     <string name="settings_state_syncing">Synchronisation</string>
@@ -764,7 +764,7 @@
     <string name="settings_clear_cache_action">Vider le cache</string>
     <string name="settings_clear_cache_title">Vider le cache ?</string>
     <string name="settings_download_location">Emplacement des téléchargements</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Inventor Tech Cloud Drive</string>
     <string name="settings_download_location_reset">Réinitialiser l'emplacement des téléchargements</string>
     <string name="settings_free_up_subtitle">%1$s de fichiers sauvegardés stockés localement</string>
     <string name="settings_free_up_none">Aucun fichier sauvegardé n'occupe d'espace local</string>
@@ -773,7 +773,7 @@
     <string name="settings_free_up_space_started">Libération d'espace en arrière-plan</string>
     <string name="settings_free_up_space_title">Libérer %1$s ?</string>
     <string name="settings_keep_folder_structure">Conserver l'arborescence</string>
-    <string name="settings_keep_folder_structure_summary">Recrée vos dossiers TeleDrive lors du téléchargement. Si désactivé, les fichiers sont enregistrés directement dans le dossier TeleDrive.</string>
+    <string name="settings_keep_folder_structure_summary">Recrée vos dossiers InventorTechCloudDrive lors du téléchargement. Si désactivé, les fichiers sont enregistrés directement dans le dossier InventorTechCloudDrive.</string>
     <string name="settings_delete_after_upload">Supprimer la copie locale après la sauvegarde</string>
     <string name="settings_delete_after_upload_summary">Supprime le fichier de cet appareil une fois qu'il est stocké dans le canal et que son hash correspond toujours. Les fichiers disponibles hors connexion ne sont jamais supprimés.</string>
     <string name="settings_delete_after_upload_confirm">Supprimer les copies locales après la sauvegarde ?</string>

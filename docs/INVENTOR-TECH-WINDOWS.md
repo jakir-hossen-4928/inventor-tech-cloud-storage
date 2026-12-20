@@ -4,7 +4,7 @@
 
 - Run `Inventor Tech Cloud Drive.exe` from its application folder. Keep the surrounding `app` and `runtime` directories with the executable.
 - To install, open `Inventor Tech Cloud Drive-1.8.1.msi` and launch the app from Start. The installer is built for 64-bit Windows.
-- Exit a running copy of Inventor Tech or TeleDrive before switching builds. The app uses the existing TeleDrive data directory and single-instance lock. Keep a backup of your existing data and follow the original TeleDrive recovery guidance in the README.
+- Exit a running copy of Inventor Tech or Inventor Tech Cloud Drive before switching builds. The app uses the existing Inventor Tech Cloud Drive data directory and single-instance lock. Keep a backup of your existing data and follow the original Inventor Tech Cloud Drive recovery guidance in the README.
 - On a fresh profile, follow the existing Telegram setup. Use ordinary folders in My Drive to organize employee and department documents.
 
 ## Build from source
@@ -24,7 +24,7 @@ Gradle writes the launchable application under `desktop/build/compose/binaries/m
 | Area | Files |
 | --- | --- |
 | Branding and Windows packaging | `desktop/build.gradle.kts`, `desktop/icons/InventorTech.ico`, `desktop/src/main/composeResources/drawable/app_icon.png`, `desktop/.../Main.kt`, `ui/.../inventor_logo.png`, `ui/.../strings.xml`, `AboutSection.kt` |
-| Desktop shell and appearance | `MainScaffold.kt`, `DesktopSidebar.kt`, `DesktopCommandBar.kt`, `Theme.kt`, `Type.kt`, `TeleDriveApp.kt`, `AppViewModel.kt` |
+| Desktop shell and appearance | `MainScaffold.kt`, `DesktopSidebar.kt`, `DesktopCommandBar.kt`, `Theme.kt`, `Type.kt`, `Inventor Tech Cloud DriveApp.kt`, `AppViewModel.kt` |
 | Dashboard, file search, and navigation | `DesktopDashboard.kt`, `HomeScreen.kt`, `HomeViewModel.kt`, `AppNavHost.kt`, `Route.kt`, `SearchViewModel.kt` |
 | File manager and information | `FilesScreen.kt`, `FilesViewModel.kt`, `FilesContent.kt`, `FilesFabBinding.kt`, `FileListItem.kt`, `FolderGlyph.kt`, `FileInfoSheet.kt`, `GlassModalBottomSheet.kt` |
 | Sign-in, settings, transfers, and previews | `OnboardingScreen.kt`, `OnboardingPage.kt`, `StepHeader.kt`, `WelcomeStep.kt`, `SettingsScreen.kt`, `TransfersScreen.kt`, `TransfersViewModel.kt`, `TransferRow.kt`, `DesktopPreviewScreen.kt` |

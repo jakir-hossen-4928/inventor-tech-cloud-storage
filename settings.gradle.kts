@@ -36,7 +36,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TeleDrive"
+rootProject.name = "Inventor Tech Cloud Drive"
 include(":android")
 include(":shared")
 include(":desktop")

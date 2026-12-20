@@ -295,7 +295,7 @@
     <string name="onboarding_allow_media">Allow media access</string>
     <string name="onboarding_files_access_covers_documents">All-files access covers documents, downloads and SD card folders. Without it those folders cannot be backed up.</string>
     <string name="onboarding_storage_access">Storage access</string>
-    <string name="onboarding_teledrive_needs_media_files">Inventor Tech Cloud Drive needs your media and your files to back them up, and notifications to show transfer progress.</string>
+    <string name="onboarding_cloud_drive_needs_media_files">Inventor Tech Cloud Drive needs your media and your files to back them up, and notifications to show transfer progress.</string>
 
     <!-- Onboarding: drive setup -->
     <string name="onboarding_channel_files_in_channel">%1$d files in this channel</string>
@@ -304,7 +304,7 @@
     <string name="onboarding_drive_ready">Your drive is ready</string>
     <string name="onboarding_looking_for_drives">Looking for your drives</string>
     <string name="onboarding_no_drive_yet">No drive could be created</string>
-    <string name="onboarding_pick_drive_desc">Your account already has TeleDrive channels. Pick the one to open on this device; you can switch or add more in Settings.</string>
+    <string name="onboarding_pick_drive_desc">Your account already has InventorTechCloudDrive channels. Pick the one to open on this device; you can switch or add more in Settings.</string>
     <string name="onboarding_single_drive_desc">Files back up to this private channel on your account. You can add more drives later in Settings.</string>
 
     <!-- Onboarding: backup setup -->
@@ -672,7 +672,7 @@
 
     <!-- Drives and channels -->
     <string name="channels_channel_container">channel-container</string>
-    <string name="channels_create_one_teledrive_store">Create one and Inventor Tech Cloud Drive will store your files in that private channel.</string>
+    <string name="channels_create_one_cloud_drive_store">Create one and Inventor Tech Cloud Drive will store your files in that private channel.</string>
     <string name="channels_creates_private_channel_account">Creates a private channel on your account. The name helps you tell your drives apart.</string>
     <string name="channels_creating_drive">Creating drive</string>
     <string name="channels_delete_confirm_hint">Type %1$s to confirm</string>
@@ -732,7 +732,7 @@
     <string name="settings_rebuild_index_telegram">Rebuild index from Telegram</string>
     <string name="settings_removes_session_stored_api">Removes the session and stored API credentials</string>
     <string name="settings_restores_file_list">Restores the file list from your storage channel</string>
-    <string name="settings_shown_channels_private_owned">Shown channels are private, owned by you, and named TeleDrive.</string>
+    <string name="settings_shown_channels_private_owned">Shown channels are private, owned by you, and named InventorTechCloudDrive.</string>
     <string name="settings_state_connected">Connected</string>
     <string name="settings_state_connecting">Connecting</string>
     <string name="settings_state_syncing">Syncing</string>
@@ -781,7 +781,7 @@
     <string name="settings_clear_cache_action">Clear cache</string>
     <string name="settings_clear_cache_title">Clear cache?</string>
     <string name="settings_download_location">Download location</string>
-    <string name="settings_download_location_default">Downloads/TeleDrive</string>
+    <string name="settings_download_location_default">Downloads/Inventor Tech Cloud Drive</string>
     <string name="settings_download_location_reset">Reset download location</string>
     <string name="settings_free_up_subtitle">%1$s of backed-up files stored locally</string>
     <string name="settings_free_up_none">No backed-up files are taking local space</string>
@@ -790,7 +790,7 @@
     <string name="settings_free_up_space_started">Freeing up space in the background</string>
     <string name="settings_free_up_space_title">Free up %1$s?</string>
     <string name="settings_keep_folder_structure">Keep folder structure</string>
-    <string name="settings_keep_folder_structure_summary">Recreates your TeleDrive folders when downloading. When off, files are saved directly in the TeleDrive folder.</string>
+    <string name="settings_keep_folder_structure_summary">Recreates your InventorTechCloudDrive folders when downloading. When off, files are saved directly in the InventorTechCloudDrive folder.</string>
     <string name="settings_delete_after_upload">Delete local copy after backup</string>
     <string name="settings_delete_after_upload_summary">Removes the file from this device once it is stored in the channel and its hash still matches. Files available offline are never removed.</string>
     <string name="settings_delete_after_upload_confirm">Delete local copies after backup?</string>

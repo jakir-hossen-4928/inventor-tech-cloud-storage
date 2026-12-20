@@ -13,7 +13,7 @@ kotlin {
     }
 
     android {
-        namespace = "com.drdisagree.teledrive.ui"
+        namespace = "com.drdisagree.inventor.tech.cloud.drive.ui"
         compileSdk {
             version = release(37) { minorApiLevel = 2 }
         }
@@ -85,7 +85,7 @@ val composeResourcesWithLegacyCodes = tasks.register<Sync>("composeResourcesWith
 }
 
 compose.resources {
-    packageOfResClass = "com.drdisagree.teledrive.resources"
+    packageOfResClass = "com.drdisagree.inventor.tech.cloud.drive.resources"
     publicResClass = true
     customDirectory(
         sourceSetName = "commonMain",
