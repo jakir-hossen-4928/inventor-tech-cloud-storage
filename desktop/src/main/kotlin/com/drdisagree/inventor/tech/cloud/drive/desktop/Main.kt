@@ -149,7 +149,9 @@ fun main(args: Array<String>) {
     application {
         val windowState = rememberWindowState(width = 1200.dp, height = 800.dp)
         var windowVisible by remember { mutableStateOf(!startHidden) }
-        var focusRequests by remember { mutableIntStateOf(0) }
+        // Starts at 1 so the very first frame is brought to the front; a window that opens behind
+        // the caller's other windows looks like an app that never started.
+        var focusRequests by remember { mutableIntStateOf(1) }
         val keepRunning by remember { backgroundPolicy.keepRunning }
             .collectAsState(initial = null)
         val trayState = rememberTrayState()

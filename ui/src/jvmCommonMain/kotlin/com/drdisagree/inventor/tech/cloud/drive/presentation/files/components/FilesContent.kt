@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -77,7 +78,7 @@ internal fun FilesContent(
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val columns = when {
             state.viewMode != ViewMode.GRID -> 1
-            pointer -> state.gridSize.coerceAtMost((maxWidth / 152.dp).toInt().coerceAtLeast(1))
+            pointer -> fitGridColumns(maxWidth, state.gridSize)
             else -> state.gridSize
         }
         val keyboard = rememberKeyboardCollection(gridState, columns)
@@ -366,3 +367,13 @@ private const val FOCUS_TINT_ALPHA = 0.9f
 private const val FOCUS_FILL_SCALE = 0.25f
 private val FOCUS_OUTLINE_WIDTH = 3.dp
 private val FOCUS_TINT_RADIUS = 18.dp
+
+/**
+ * Explorer-style fit: the zoom level picks the cell width and the window decides how many fit,
+ * so a wide window fills with small tiles instead of a few huge ones. The 152.dp base is the
+ * cell width the old column cap guaranteed at the default zoom level.
+ */
+internal fun fitGridColumns(width: Dp, gridSize: Int): Int =
+    (width / (GRID_BASE_CELL * (3f / gridSize))).toInt().coerceAtLeast(1)
+
+private val GRID_BASE_CELL = 152.dp
