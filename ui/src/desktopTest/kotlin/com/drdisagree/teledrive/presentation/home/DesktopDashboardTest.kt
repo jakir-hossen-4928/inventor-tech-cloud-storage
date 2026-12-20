@@ -14,6 +14,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toAwtImage
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasSetTextAction
@@ -26,6 +28,7 @@ import com.drdisagree.teledrive.presentation.platform.LocalPlatformCapabilities
 import com.drdisagree.teledrive.presentation.platform.PlatformCapabilities
 import com.drdisagree.teledrive.presentation.settings.SettingsScreen
 import com.drdisagree.teledrive.presentation.settings.SettingsSectionType
+import com.drdisagree.teledrive.presentation.theme.TeleDriveTheme
 import com.drdisagree.teledrive.presentation.theme.enterprise
 import java.io.File
 import javax.imageio.ImageIO
@@ -36,6 +39,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import com.drdisagree.teledrive.domain.model.DriveFolder
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import com.drdisagree.teledrive.presentation.scaffold.DesktopCommandBar
@@ -64,48 +68,51 @@ class DesktopDashboardTest {
         rule.setContent {
             var compact by remember { mutableStateOf(false) }
             var dark by remember { mutableStateOf(false) }
-            val colors = if (dark) androidx.compose.material3.darkColorScheme() else androidx.compose.material3.lightColorScheme()
-            MaterialTheme(colorScheme = colors.enterprise(dark, defaultAccent = true)) {
-                val size = if (narrow.value) Modifier.width(520.dp).fillMaxHeight() else Modifier.fillMaxSize()
-                Surface(size, color = MaterialTheme.colorScheme.background) {
-                    Row {
-                        DesktopSidebar(
-                            destination = NavDestination(ComposeNavigator()),
-                            folderId = null,
-                            collectionType = null,
-                            settingsSection = null,
-                            compact = compact,
-                            connection = TelegramConnectionState.READY,
-                            onNavigate = {}
-                        )
-                        Column(Modifier.weight(1f)) {
-                            DesktopCommandBar(
-                                onToggleSidebar = { compact = !compact },
-                                onSearch = { search = it },
-                                onUpload = {},
-                                onNewFolder = { newFolderRequests++ },
-                                darkTheme = dark,
-                                onToggleTheme = { dark = !dark },
-                                onSettings = {}
+            // The real theme entry point: it is what provides LocalEnterpriseColors, so the
+            // fixture cannot drift from the shipped sidebar/command bar colours.
+            CompositionLocalProvider(LocalPlatformCapabilities provides desktopCapabilities) {
+                TeleDriveTheme(darkTheme = dark) {
+                    val size = if (narrow.value) Modifier.width(520.dp).fillMaxHeight() else Modifier.fillMaxSize()
+                    Surface(size, color = MaterialTheme.colorScheme.background) {
+                        Row {
+                            DesktopSidebar(
+                                destination = NavDestination(ComposeNavigator()),
+                                folderId = null,
+                                collectionType = null,
+                                settingsSection = null,
+                                compact = compact,
+                                connection = TelegramConnectionState.READY,
+                                onNavigate = {}
                             )
-                            DesktopDashboard(
-                                state = HomeUiState(
-                                    loading = false,
-                                    connection = TelegramConnectionState.READY,
-                                    totalFiles = 24,
-                                    activeTransferCount = 3
-                                ),
-                                folders = listOf(folder),
-                                onOpenAllFiles = {},
-                                onOpenFolder = { openedFolder = it },
-                                onOpenFile = { _, _ -> },
-                                onDownload = {},
-                                onOpenTransfers = {},
-                                onOpenChannels = {},
-                                onLock = {},
-                                snackbarHost = {},
-                                details = {}
-                            )
+                            Column(Modifier.weight(1f)) {
+                                DesktopCommandBar(
+                                    onToggleSidebar = { compact = !compact },
+                                    onSearch = { search = it },
+                                    onUpload = {},
+                                    onNewFolder = { newFolderRequests++ },
+                                    darkTheme = dark,
+                                    onToggleTheme = { dark = !dark },
+                                    onSettings = {}
+                                )
+                                DesktopDashboard(
+                                    state = HomeUiState(
+                                        loading = false,
+                                        connection = TelegramConnectionState.READY,
+                                        totalFiles = 24,
+                                        activeTransferCount = 3
+                                    ),
+                                    folders = listOf(folder),
+                                    onOpenAllFiles = {},
+                                    onOpenFolder = { openedFolder = it },
+                                    onOpenFile = { _, _ -> },
+                                    onDownload = {},
+                                    onOpenTransfers = {},
+                                    onOpenChannels = {},
+                                    onLock = {},
+                                    snackbarHost = {},
+                                    details = {}
+                                )
+                            }
                         }
                     }
                 }
@@ -116,8 +123,10 @@ class DesktopDashboardTest {
         rule.onNodeWithText("3").assertExists()
         rule.onNodeWithText("New folder").performClick()
         saveScreenshot("dashboard-light-fixture")
+        assertSidebarFollowsTheme(dark = false)
         rule.onNodeWithContentDescription("Switch light or dark theme").performClick()
         saveScreenshot("dashboard-dark-fixture")
+        assertSidebarFollowsTheme(dark = true)
         rule.onNodeWithContentDescription("Toggle navigation sidebar").performClick()
         rule.onNodeWithContentDescription("My Drive").assertExists()
         saveScreenshot("dashboard-collapsed-fixture")
@@ -154,6 +163,18 @@ class DesktopDashboardTest {
         saveScreenshot("settings-light-fixture")
         rule.onNodeWithText("Appearance").performClick()
         assertEquals(SettingsSectionType.APPEARANCE, opened)
+    }
+
+    /**
+     * The sidebar is the surface that keeps the previous theme's colours when a component reads
+     * tokens outside [TeleDriveTheme], so it is sampled directly instead of trusted to a screenshot.
+     */
+    private fun assertSidebarFollowsTheme(dark: Boolean) {
+        val luminance = rule.onRoot().captureToImage().toPixelMap()[205, 455].luminance()
+        assertTrue(
+            "sidebar luminance $luminance does not match dark=$dark",
+            if (dark) luminance < 0.25f else luminance > 0.6f
+        )
     }
 
     private fun saveScreenshot(name: String) {

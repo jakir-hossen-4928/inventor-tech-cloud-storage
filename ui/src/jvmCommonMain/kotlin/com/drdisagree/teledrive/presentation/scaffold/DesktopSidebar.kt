@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -49,7 +48,7 @@ import com.drdisagree.teledrive.core.telegram.TelegramConnectionState
 import com.drdisagree.teledrive.presentation.collection.CollectionType
 import com.drdisagree.teledrive.presentation.navigation.Route
 import com.drdisagree.teledrive.presentation.navigation.TopLevelDestination
-import com.drdisagree.teledrive.presentation.theme.DashboardTokens
+import com.drdisagree.teledrive.presentation.theme.EnterpriseTheme
 import com.drdisagree.teledrive.resources.*
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -107,13 +106,12 @@ internal fun DesktopSidebar(
     connection: TelegramConnectionState,
     onNavigate: (Route) -> Unit
 ) {
-    val colors = MaterialTheme.colorScheme
-    val dark = colors.background.luminance() < 0.5f
+    val tokens = EnterpriseTheme.colors
     val width by animateDpAsState(if (compact) 68.dp else 232.dp)
     Row(modifier = Modifier.fillMaxHeight().width(width)) {
         Surface(
             modifier = Modifier.weight(1f).fillMaxHeight(),
-            color = colors.surfaceContainerLow
+            color = tokens.sidebar
         ) {
             BoxWithConstraints(modifier = Modifier.fillMaxHeight()) {
                 val showLabels = maxWidth >= 164.dp
@@ -146,14 +144,14 @@ internal fun DesktopSidebar(
                                             fontWeight = FontWeight.SemiBold,
                                             letterSpacing = (-0.2).sp
                                         ),
-                                        color = colors.onSurface,
+                                        color = tokens.textPrimary,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
                                     Text(
                                         text = stringResource(Res.string.desktop_drive_subtitle),
                                         style = MaterialTheme.typography.labelSmall,
-                                        color = colors.onSurfaceVariant,
+                                        color = tokens.textMuted,
                                         maxLines = 1
                                     )
                                 }
@@ -167,7 +165,7 @@ internal fun DesktopSidebar(
                                 } else {
                                     HorizontalDivider(
                                         Modifier.padding(vertical = 8.dp, horizontal = 6.dp),
-                                        color = colors.outlineVariant
+                                        color = tokens.border
                                     )
                                 }
                             }
@@ -178,7 +176,7 @@ internal fun DesktopSidebar(
                                         fontWeight = FontWeight.Medium,
                                         letterSpacing = 0.2.sp
                                     ),
-                                    color = colors.onSurfaceVariant,
+                                    color = tokens.textMuted,
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                                     maxLines = 1
                                 )
@@ -205,22 +203,9 @@ internal fun DesktopSidebar(
                                     },
                                     modifier = Modifier.fillMaxWidth(),
                                     shape = MaterialTheme.shapes.small,
-                                    color = if (selected) {
-                                        DashboardTokens.accent(dark).copy(alpha = if (dark) 0.14f else 0.08f)
-                                    } else {
-                                        Color.Transparent
-                                    },
-                                    border = if (selected) {
-                                        BorderStroke(
-                                            1.dp,
-                                            DashboardTokens.accent(dark).copy(alpha = if (dark) 0.28f else 0.20f)
-                                        )
-                                    } else null,
-                                    contentColor = if (selected) {
-                                        colors.onSurface
-                                    } else {
-                                        DashboardTokens.ink2(dark)
-                                    }
+                                    color = if (selected) tokens.selected else Color.Transparent,
+                                    border = if (selected) BorderStroke(1.dp, tokens.selectedBorder) else null,
+                                    contentColor = if (selected) tokens.textPrimary else tokens.textSecondary
                                 ) {
                                     Row(
                                         modifier = Modifier
@@ -233,7 +218,7 @@ internal fun DesktopSidebar(
                                             item.icon,
                                             contentDescription = if (showLabels) null else label,
                                             modifier = Modifier.size(17.dp),
-                                            tint = if (selected) DashboardTokens.accent(dark) else colors.onSurfaceVariant
+                                            tint = if (selected) tokens.accent else tokens.textSecondary
                                         )
                                         if (showLabels) {
                                             Text(
@@ -252,7 +237,7 @@ internal fun DesktopSidebar(
                         }
                     }
 
-                    HorizontalDivider(color = colors.outlineVariant)
+                    HorizontalDivider(color = tokens.border)
                     val status = stringResource(
                         when (connection) {
                             TelegramConnectionState.READY -> Res.string.home_status_connected
@@ -262,17 +247,17 @@ internal fun DesktopSidebar(
                         }
                     )
                     val dotColor = when (connection) {
-                        TelegramConnectionState.READY -> DashboardTokens.live(dark)
-                        TelegramConnectionState.WAITING_FOR_NETWORK -> DashboardTokens.warn(dark)
-                        else -> DashboardTokens.accent(dark)
+                        TelegramConnectionState.READY -> tokens.success
+                        TelegramConnectionState.WAITING_FOR_NETWORK -> tokens.warning
+                        else -> tokens.accent
                     }
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 10.dp, vertical = 10.dp),
                         shape = MaterialTheme.shapes.small,
-                        color = DashboardTokens.soft(dark),
-                        border = BorderStroke(1.dp, colors.outlineVariant)
+                        color = tokens.surface,
+                        border = BorderStroke(1.dp, tokens.border)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = if (showLabels) 10.dp else 0.dp, vertical = 8.dp),
@@ -289,7 +274,7 @@ internal fun DesktopSidebar(
                                 Text(
                                     text = status,
                                     style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                                    color = DashboardTokens.ink2(dark),
+                                    color = tokens.textSecondary,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -299,6 +284,6 @@ internal fun DesktopSidebar(
                 }
             }
         }
-        VerticalDivider(color = colors.outlineVariant)
+        VerticalDivider(color = tokens.border)
     }
 }

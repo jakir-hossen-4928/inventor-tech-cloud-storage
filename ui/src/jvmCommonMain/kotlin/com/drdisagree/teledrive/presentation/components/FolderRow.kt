@@ -1,6 +1,8 @@
 package com.drdisagree.teledrive.presentation.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +29,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.DriveFolder
+import com.drdisagree.teledrive.presentation.theme.EnterpriseTheme
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_content_description_available_offline
 import com.drdisagree.teledrive.resources.common_content_description_favorite
@@ -46,13 +49,16 @@ fun FolderRow(
     checked: Boolean = selected
 ) {
     val compact = LocalCompactLayout.current
+    val tokens = EnterpriseTheme.colors
+    val rowShape = MaterialTheme.shapes.small
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(
-                if (selected) MaterialTheme.colorScheme.secondaryContainer
-                else Color.Transparent
+            .clip(rowShape)
+            .background(if (selected) tokens.selected else Color.Transparent)
+            .then(
+                if (selected) Modifier.border(BorderStroke(1.dp, tokens.selectedBorder), rowShape)
+                else Modifier
             )
             .semantics { if (selected) this.selected = true }
             .combinedClickable(

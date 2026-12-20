@@ -1,7 +1,9 @@
 package com.drdisagree.teledrive.presentation.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +29,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.drdisagree.teledrive.domain.model.DriveFile
 import com.drdisagree.teledrive.presentation.common.Formatters
+import com.drdisagree.teledrive.presentation.theme.EnterpriseTheme
 import com.drdisagree.teledrive.resources.Res
 import com.drdisagree.teledrive.resources.common_content_description_available_offline
 import com.drdisagree.teledrive.resources.common_content_description_favorite
@@ -53,16 +56,18 @@ fun FileListItem(
     showDetailsColumns: Boolean = false
 ) {
     val compact = LocalCompactLayout.current
-    val background = if (selected) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        Color.Transparent
-    }
+    val tokens = EnterpriseTheme.colors
+    val rowShape = MaterialTheme.shapes.small
+    val background = if (selected) tokens.selected else Color.Transparent
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
+            .clip(rowShape)
             .background(background)
+            .then(
+                if (selected) Modifier.border(BorderStroke(1.dp, tokens.selectedBorder), rowShape)
+                else Modifier
+            )
             .combinedClickable(
                 onClickLabel = stringResource(
                     if (selectionMode) Res.string.common_select else Res.string.common_open
@@ -126,7 +131,7 @@ fun FileListItem(
                 Text(
                     text = value,
                     modifier = Modifier.width(width).padding(horizontal = 6.dp),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"),
                     color = metaColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis

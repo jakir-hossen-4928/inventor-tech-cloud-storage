@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.drdisagree.teledrive.presentation.theme.EnterpriseTheme
 
 /** Keeps pulsing while the client works, so a slow connect never reads as frozen. */
 @Composable
@@ -25,10 +26,11 @@ fun ConnectionDot(
     status: ConnectionIndicator,
     modifier: Modifier = Modifier
 ) {
+    val tokens = EnterpriseTheme.colors
     val color = when (status) {
-        ConnectionIndicator.CONNECTED -> CONNECTED_COLOR
-        ConnectionIndicator.WORKING -> WORKING_COLOR
-        ConnectionIndicator.OFFLINE -> MaterialTheme.colorScheme.error
+        ConnectionIndicator.CONNECTED -> tokens.success
+        ConnectionIndicator.WORKING -> tokens.warning
+        ConnectionIndicator.OFFLINE -> tokens.error
     }
     val pulsing = status != ConnectionIndicator.CONNECTED
     val transition = rememberInfiniteTransition(label = "connectionPulse")
@@ -68,7 +70,5 @@ fun ConnectionDot(
     }
 }
 
-private val CONNECTED_COLOR = Color(0xFF4CAF50)
-private val WORKING_COLOR = Color(0xFFFFA726)
 private val DOT_SIZE = 8.dp
 private val DOT_AREA = 18.dp

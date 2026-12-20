@@ -46,14 +46,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.drdisagree.teledrive.presentation.theme.DashboardTokens
+import com.drdisagree.teledrive.presentation.components.enterprise.EnterpriseThemeSwitcher
+import com.drdisagree.teledrive.presentation.theme.EnterpriseTheme
 import com.drdisagree.teledrive.resources.*
 import org.jetbrains.compose.resources.stringResource
 
@@ -72,12 +71,11 @@ internal fun DesktopCommandBar(
     var query by rememberSaveable { mutableStateOf("") }
     var searchFocused by remember { mutableStateOf(false) }
     var expanded by remember { mutableStateOf(false) }
-    val palette = MaterialTheme.colorScheme
-    val dark = palette.background.luminance() < 0.5f
+    val tokens = EnterpriseTheme.colors
     val search = stringResource(Res.string.desktop_search_hint)
     val upload = stringResource(Res.string.desktop_upload)
     val newFolder = stringResource(Res.string.files_new_folder)
-    Surface(color = palette.surface) {
+    Surface(color = tokens.surface) {
         Column {
             BoxWithConstraints(
                 Modifier
@@ -98,16 +96,16 @@ internal fun DesktopCommandBar(
                             Icons.Outlined.Menu,
                             stringResource(Res.string.desktop_toggle_sidebar),
                             modifier = Modifier.size(18.dp),
-                            tint = DashboardTokens.ink2(dark)
+                            tint = tokens.textSecondary
                         )
                     }
                     Surface(
                         modifier = Modifier.weight(1f).height(38.dp),
                         shape = MaterialTheme.shapes.small,
-                        color = if (searchFocused) DashboardTokens.card(dark) else DashboardTokens.soft(dark),
+                        color = if (searchFocused) tokens.surface else tokens.surfaceSecondary,
                         border = BorderStroke(
                             1.dp,
-                            if (searchFocused) DashboardTokens.accent(dark) else palette.outlineVariant
+                            if (searchFocused) tokens.accent else tokens.border
                         )
                     ) {
                         Row(
@@ -122,7 +120,7 @@ internal fun DesktopCommandBar(
                                     Icons.Outlined.Search,
                                     search,
                                     modifier = Modifier.size(16.dp),
-                                    tint = palette.onSurfaceVariant
+                                    tint = tokens.textMuted
                                 )
                             }
                             Spacer(Modifier.width(2.dp))
@@ -134,7 +132,7 @@ internal fun DesktopCommandBar(
                                     Text(
                                         text = search,
                                         style = MaterialTheme.typography.bodyMedium,
-                                        color = palette.onSurfaceVariant,
+                                        color = tokens.textMuted,
                                         maxLines = 1,
                                         overflow = TextOverflow.Ellipsis
                                     )
@@ -144,9 +142,9 @@ internal fun DesktopCommandBar(
                                     onValueChange = { query = it },
                                     singleLine = true,
                                     textStyle = MaterialTheme.typography.bodyMedium.copy(
-                                        color = palette.onSurface
+                                        color = tokens.textPrimary
                                     ),
-                                    cursorBrush = SolidColor(DashboardTokens.accent(dark)),
+                                    cursorBrush = SolidColor(tokens.accent),
                                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                     keyboardActions = KeyboardActions(onSearch = { onSearch(query.trim()) }),
                                     modifier = Modifier
@@ -163,7 +161,7 @@ internal fun DesktopCommandBar(
                                         Icons.Outlined.Close,
                                         stringResource(Res.string.desktop_clear_search),
                                         modifier = Modifier.size(15.dp),
-                                        tint = palette.onSurfaceVariant
+                                        tint = tokens.textMuted
                                     )
                                 }
                             }
@@ -177,8 +175,8 @@ internal fun DesktopCommandBar(
                                 shape = MaterialTheme.shapes.small,
                                 contentPadding = PaddingValues(horizontal = 14.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = DashboardTokens.accent(dark),
-                                    contentColor = if (dark) Color(0xFF0B0B0D) else Color.White
+                                    containerColor = tokens.accent,
+                                    contentColor = tokens.onAccent
                                 )
                             ) {
                                 Icon(Icons.Outlined.Add, null, Modifier.size(16.dp))
@@ -187,7 +185,7 @@ internal fun DesktopCommandBar(
                             }
                         } else {
                             IconButton(onClick = onUpload, modifier = Modifier.size(36.dp)) {
-                                Icon(Icons.Outlined.Add, upload, Modifier.size(18.dp))
+                                Icon(Icons.Outlined.Add, upload, Modifier.size(18.dp), tint = tokens.accent)
                             }
                         }
                     }
@@ -198,9 +196,9 @@ internal fun DesktopCommandBar(
                                 modifier = Modifier.height(38.dp),
                                 shape = MaterialTheme.shapes.small,
                                 contentPadding = PaddingValues(horizontal = 14.dp),
-                                border = BorderStroke(1.dp, palette.outlineVariant),
+                                border = BorderStroke(1.dp, tokens.border),
                                 colors = ButtonDefaults.outlinedButtonColors(
-                                    contentColor = DashboardTokens.ink(dark)
+                                    contentColor = tokens.textPrimary
                                 )
                             ) {
                                 Icon(Icons.Outlined.CreateNewFolder, null, Modifier.size(16.dp))
@@ -209,25 +207,22 @@ internal fun DesktopCommandBar(
                             }
                         } else {
                             IconButton(onClick = onNewFolder, modifier = Modifier.size(36.dp)) {
-                                Icon(Icons.Outlined.CreateNewFolder, newFolder, Modifier.size(18.dp))
+                                Icon(Icons.Outlined.CreateNewFolder, newFolder, Modifier.size(18.dp), tint = tokens.textSecondary)
                             }
                         }
                     }
                     if (showThemeAndSettings) {
-                        IconButton(onClick = onToggleTheme, modifier = Modifier.size(36.dp)) {
-                            Icon(
-                                if (darkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
-                                stringResource(Res.string.desktop_toggle_theme),
-                                modifier = Modifier.size(18.dp),
-                                tint = DashboardTokens.ink2(dark)
-                            )
-                        }
+                        EnterpriseThemeSwitcher(
+                            darkTheme = darkTheme,
+                            contentDescription = stringResource(Res.string.desktop_toggle_theme),
+                            onToggle = onToggleTheme
+                        )
                         IconButton(onClick = onSettings, modifier = Modifier.size(36.dp)) {
                             Icon(
                                 Icons.Outlined.Settings,
                                 stringResource(Res.string.nav_settings),
                                 modifier = Modifier.size(18.dp),
-                                tint = DashboardTokens.ink2(dark)
+                                tint = tokens.textSecondary
                             )
                         }
                     }
@@ -238,7 +233,7 @@ internal fun DesktopCommandBar(
                                     Icons.Outlined.MoreHoriz,
                                     stringResource(Res.string.common_actions),
                                     modifier = Modifier.size(18.dp),
-                                    tint = DashboardTokens.ink2(dark)
+                                    tint = tokens.textSecondary
                                 )
                             }
                             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
@@ -266,7 +261,7 @@ internal fun DesktopCommandBar(
                     }
                 }
             }
-            HorizontalDivider(color = palette.outlineVariant)
+            HorizontalDivider(color = tokens.border)
         }
     }
 }
