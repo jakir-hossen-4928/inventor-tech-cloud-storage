@@ -8,6 +8,7 @@
 
 Owned, built, and maintained by **Inventor Tech** as the company's internal cloud drive.
 
+[![Download](https://img.shields.io/badge/Download-Windows%20.exe-3E63DD?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/jakir-hossen-4928/inventor-tech-cloud-storage/releases/latest)
 [![Version](https://img.shields.io/badge/version-1.8.1-3E63DD?style=for-the-badge)](https://github.com/jakir-hossen-4928/inventor-tech-cloud-storage)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-12A150?style=for-the-badge&logo=android&logoColor=white)](#requirements)
 [![Windows](https://img.shields.io/badge/Windows-10%2B-0078D4?style=for-the-badge&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDMuNDQ5IDkuNzUgMi4xdjkuNDUxSDB6bTEwLjk0OS0xLjUwMUwyNCAwdjExLjRIMTAuOTQ5ek0wIDEyLjZoOS43NXY5LjQ1MUwwIDIwLjY5OXptMTAuOTQ5IDBIMjRWMjRsLTEzLjA1MS0xLjgwMXoiLz48L3N2Zz4%3D)](#requirements)
