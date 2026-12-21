@@ -14,8 +14,8 @@
   const duration = (ms) => (reducedMotion.matches ? Math.min(ms, 150) : ms);
 
   const PLATFORMS = {
-    android: { label: "Android", pick: /-arm64-v8a-release\.apk$/i, family: /\.apk$/i },
-    windows: { label: "Windows", pick: /\.msi$/i, family: /\.(msi|exe)$/i },
+    android: { label: "Android", pick: /-arm64-v8a-release\.apk$/i, fallback: /\.apk$/i, family: /\.apk$/i },
+    windows: { label: "Windows", pick: /\.msi$/i, fallback: /\.(msi|exe)$/i, family: /\.(msi|exe)$/i },
     linux: { label: "Linux", pick: /-x86_64\.AppImage$/i, fallback: /_amd64\.deb$/i, family: /\.(AppImage|deb|rpm)$/i },
     macos: { label: "macOS", pick: /\.dmg$/i, family: /\.dmg$/i },
   };
@@ -186,8 +186,10 @@
     return { releases: merged, repo: { stars } };
   };
 
-  const stable = (data) => data.releases
-    .filter((r) => !r.draft && !r.prerelease)
+  // Feature the newest published release, pre-releases included, so download links
+  // resolve while a version is still marked pre-release (it is labelled as such).
+  const featured = (data) => data.releases
+    .filter((r) => !r.draft)
     .sort((a, b) => new Date(b.published) - new Date(a.published));
 
   const newestAsset = (releases, pattern) => {
@@ -332,11 +334,11 @@
   };
 
   const render = (data) => {
-    const releases = stable(data);
+    const releases = featured(data);
     if (releases.length === 0) return false;
     const latest = releases[0];
 
-    setText('[data-bind="version"]', latest.tag);
+    setText('[data-bind="version"]', latest.prerelease ? `${latest.tag} · pre-release` : latest.tag);
     setText('[data-bind="released"]', dateFormat.format(new Date(latest.published)));
     setText('[data-bind="total"]', numberFormat.format(sumDownloads(data.releases)));
     const stars = data.repo && typeof data.repo.stars === "number" ? numberFormat.format(data.repo.stars) : "";

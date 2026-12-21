@@ -305,9 +305,12 @@ jobs:
           mv "${apks[0]}" InventorTech-CloudDrive-Android.apk
           mv "${msis[0]}" InventorTech-CloudDrive-Windows-x64.msi
           mv "${exes[0]}" InventorTech-CloudDrive-Windows-x64.exe
-          sha256sum InventorTech-CloudDrive-Android.apk \
-                    InventorTech-CloudDrive-Windows-x64.msi \
-                    InventorTech-CloudDrive-Windows-x64.exe > SHA256SUMS.txt
+          sums=()
+          for f in *; do
+            [ "$f" = "SHA256SUMS.txt" ] || sums+=("$f")
+          done
+          [ "${#sums[@]}" -gt 0 ] || { echo "no assets to checksum" >&2; exit 1; }
+          sha256sum "${sums[@]}" > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - uses: softprops/action-gh-release@v3
