@@ -5,6 +5,7 @@ import com.drdisagree.inventor.tech.cloud.drive.core.telegram.RemoteDocument
 import com.drdisagree.inventor.tech.cloud.drive.core.telegram.RemoteDocumentPage
 import com.drdisagree.inventor.tech.cloud.drive.core.telegram.TelegramClient
 import com.drdisagree.inventor.tech.cloud.drive.core.telegram.TelegramDownloadEvent
+import com.drdisagree.inventor.tech.cloud.drive.core.telegram.TelegramException
 import com.drdisagree.inventor.tech.cloud.drive.core.telegram.TelegramUploadEvent
 import com.drdisagree.inventor.tech.cloud.drive.data.remote.telegram.IndexSnapshotFile
 import com.drdisagree.inventor.tech.cloud.drive.data.remote.telegram.RemoteFolderState
@@ -21,6 +22,7 @@ internal class FakeTelegram : TelegramClient by unused() {
     val uploads = mutableListOf<Pair<String, String>>()
     val deletedMessages = mutableListOf<Long>()
     var failDownloads = false
+    var failUploads = false
     val changes = MutableSharedFlow<MessageChange>(extraBufferCapacity = 1_000)
     var openedChats = 0
     var closedChats = 0
@@ -104,6 +106,7 @@ internal class FakeTelegram : TelegramClient by unused() {
         caption: String,
         thumbnailPath: String?
     ): Flow<TelegramUploadEvent> {
+        if (failUploads) throw TelegramException(500, "network is not available")
         val content = File(localPath).readText()
         uploads += fileName to content
         val messageId = nextMessageId++

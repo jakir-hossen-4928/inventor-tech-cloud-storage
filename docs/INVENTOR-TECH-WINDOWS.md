@@ -3,7 +3,7 @@
 ## Run or install
 
 - Run `Inventor Tech Cloud Drive.exe` from its application folder. Keep the surrounding `app` and `runtime` directories with the executable.
-- To install, open `Inventor Tech Cloud Drive-1.8.1.msi` and launch the app from Start. The installer is built for 64-bit Windows.
+- To install, open `Inventor Tech Cloud Drive-1.9.0.msi` and launch the app from Start. The installer is built for 64-bit Windows.
 - Exit a running copy of Inventor Tech or Inventor Tech Cloud Drive before switching builds. The app uses the existing Inventor Tech Cloud Drive data directory and single-instance lock. Keep a backup of your existing data and follow the original Inventor Tech Cloud Drive recovery guidance in the README.
 - On a fresh profile, follow the existing Telegram setup. Use ordinary folders in My Drive to organize employee and department documents.
 

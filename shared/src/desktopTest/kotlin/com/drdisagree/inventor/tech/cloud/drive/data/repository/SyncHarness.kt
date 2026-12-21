@@ -15,7 +15,7 @@ import com.drdisagree.inventor.tech.cloud.drive.testing.unused
 import java.io.File
 import kotlinx.coroutines.Dispatchers
 
-internal class SyncHarness : AutoCloseable {
+internal class SyncHarness(val telegram: FakeTelegram = FakeTelegram()) : AutoCloseable {
     private val dbFile = File.createTempFile("inventor-tech-cloud-drive-sync", ".db")
     val database: InventorTechCloudDriveDatabase = Room.databaseBuilder<InventorTechCloudDriveDatabase>(name = dbFile.absolutePath)
         .setDriver(BundledSQLiteDriver())
@@ -23,7 +23,6 @@ internal class SyncHarness : AutoCloseable {
         .build()
 
     val settings = FakeSettings(UserPreferences(storageChatId = TEST_CHAT))
-    val telegram = FakeTelegram()
     val scheduler = CountingScheduler()
     val driveKeys = testDriveKeys(
         object : WrappedKeyRepository by unused() {
