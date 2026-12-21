@@ -179,9 +179,15 @@ jobs:
         run: |
           cd "$RUNNER_TEMP"
           "$GITHUB_WORKSPACE"/desktop/build/appimage/*.AppImage --appimage-extract > /dev/null
+          # The launcher/cfg names follow packageName, so match them by shape
+          # instead of hardcoding a product name that goes stale on rebrands.
+          launchers=(squashfs-root/bin/*)
+          cfgs=(squashfs-root/lib/app/*.cfg)
           test -x squashfs-root/AppRun
-          test -x squashfs-root/bin/InventorTechCloudDrive
-          test -f squashfs-root/lib/app/InventorTechCloudDrive.cfg
+          [ "${#launchers[@]}" -eq 1 ]
+          test -x "${launchers[0]}"
+          [ "${#cfgs[@]}" -eq 1 ]
+          test -f "${cfgs[0]}"
           test -f squashfs-root/usr/lib/libvlc.so.5
           test -f squashfs-root/usr/lib/vlc/plugins/video_output/libvmem_plugin.so
 

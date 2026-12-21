@@ -75,7 +75,10 @@ mkdir -p "$LIBS/openssl3"
 cp -L "$SSL_LIB_DIR/libssl.so.3" "$SSL_LIB_DIR/libcrypto.so.3" "$LIBS/openssl3/"
 
 install -m 755 "$HERE/AppRun" "$APPDIR/AppRun"
-install -m 644 "$HERE/inventor-tech-cloud-drive.desktop" "$APPDIR/inventor-tech-cloud-drive.desktop"
+# Exec must point at the launcher jpackage derived from packageName.
+sed "s|^Exec=.*|Exec=\"$(basename "$APP_IMAGE")\"|" \
+    "$HERE/inventor-tech-cloud-drive.desktop" > "$APPDIR/inventor-tech-cloud-drive.desktop"
+chmod 644 "$APPDIR/inventor-tech-cloud-drive.desktop"
 install -m 644 "$ICON" "$APPDIR/inventor-tech-cloud-drive.png"
 install -m 644 "$ICON" "$APPDIR/.DirIcon"
 

@@ -3,4 +3,14 @@ HERE=$(dirname "$(readlink -f "$0")")
 if ! { ldconfig -p || /sbin/ldconfig -p; } 2>/dev/null | grep -q 'libssl\.so\.3 '; then
     export LD_LIBRARY_PATH="$HERE/usr/lib/openssl3${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 fi
-exec "$HERE/bin/InventorTechCloudDrive" "$@"
+# The launcher is named after packageName, which follows the product name;
+# discover it so a rebrand does not silently break the AppImage.
+LAUNCHER=
+for candidate in "$HERE"/bin/*; do
+    if [ -x "$candidate" ] && [ -f "$candidate" ]; then
+        LAUNCHER=$candidate
+        break
+    fi
+done
+[ -n "$LAUNCHER" ] || { echo "AppRun: no launcher found in $HERE/bin" >&2; exit 1; }
+exec "$LAUNCHER" "$@"
