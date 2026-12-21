@@ -321,8 +321,10 @@ jobs:
 
             See `docs/releases/<version>.md` in the repository for full release notes.
           draft: false
-          prerelease: false
-          make_latest: true
+          # Live two-device Telegram sync has not been verified against real accounts
+          # yet, so ship as a prerelease. Flip both once that verification passes.
+          prerelease: true
+          make_latest: false
           files: |
             artifacts/InventorTech-CloudDrive-Android.apk
             artifacts/InventorTech-CloudDrive-Windows-x64.msi
