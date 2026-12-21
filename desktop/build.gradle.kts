@@ -277,6 +277,13 @@ val debMaintainerValue = providers.gradleProperty("debMaintainer")
 
 val ciBuild = providers.gradleProperty("ciBuild").isPresent
 
+// createDistributable writes to app/<packageName>, so the Linux packaging tasks
+// below must resolve the same name nativeDistributions uses.
+val distPackageName = when {
+    ciBuild -> "Inventor Tech Cloud Drive CI"
+    else -> "Inventor Tech Cloud Drive"
+}
+
 compose.desktop {
     application {
         mainClass = "com.drdisagree.inventor.tech.cloud.drive.desktop.MainKt"
@@ -285,10 +292,7 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Deb, TargetFormat.Dmg)
             appResourcesRootDir.set(layout.buildDirectory.dir("appResources"))
-            packageName = when {
-                ciBuild -> "Inventor Tech Cloud Drive CI"
-                else -> "Inventor Tech Cloud Drive"
-            }
+            packageName = distPackageName
             packageVersion = libs.versions.appVersion.get()
                 .split(".")
                 .let { parts -> (parts + List(3) { "0" }).take(3) }
@@ -359,7 +363,7 @@ val packageDebUser = tasks.register("packageDebUser") {
     group = "distribution"
     dependsOn("createDistributable")
     notCompatibleWithConfigurationCache("runs jpackage and dpkg-deb from a doLast closure")
-    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/InventorTechCloudDrive")
+    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/$distPackageName")
     val destDir = layout.buildDirectory.dir("deb")
     val workDir = layout.buildDirectory.dir("debwork")
     val javaHome = providers.gradleProperty("desktopJavaHome").orNull
@@ -423,7 +427,7 @@ val packageRpmUser = tasks.register("packageRpmUser") {
     group = "distribution"
     dependsOn("createDistributable")
     notCompatibleWithConfigurationCache("runs jpackage from a doLast closure")
-    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/InventorTechCloudDrive")
+    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/$distPackageName")
     val destDir = layout.buildDirectory.dir("rpm")
     val javaHome = providers.gradleProperty("desktopJavaHome").orNull
     val jpackage = javaHome?.let { File(it, "bin/jpackage") }
@@ -505,7 +509,7 @@ val packageAppImage = tasks.register("packageAppImage") {
     description = "Builds a portable x86_64 AppImage with libVLC bundled, using linuxdeploy and appimagetool"
     group = "distribution"
     dependsOn("createDistributable")
-    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/InventorTechCloudDrive").map { it.asFile }
+    val appImage = layout.buildDirectory.dir("compose/binaries/main/app/$distPackageName").map { it.asFile }
     val packaging = layout.projectDirectory.dir("packaging/linux")
     val script = packaging.file("build-appimage.sh").asFile
     val icon = layout.projectDirectory.file("icons/InventorTechCloudDrive.png").asFile
